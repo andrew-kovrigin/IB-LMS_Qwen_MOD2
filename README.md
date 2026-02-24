@@ -115,8 +115,8 @@
 ### 1. Клонирование репозитория
 
 ```bash
-git clone https://github.com/your-org/ib-lms-phishing.git
-cd ib-lms-phishing
+git clone http://dev-service.knp.local:3000/akovrigin/IB-LMS_Qwen_MOD2.git
+cd IB-LMS_Qwen_MOD2
 ```
 
 ### 2. Установка зависимостей
@@ -181,8 +181,8 @@ SMTP_DISPLAY_NAME="Security Team"
 BASE_URL=https://your-domain.com
 HOSTNAME=your-domain.com
 HOSTIP=192.168.1.100
-HTTPSPORT=443
-HTTPPORT=3000
+HTTPSPORT=8443
+HTTPPORT=8080
 
 # Секреты безопасности (обязательно измените!)
 SESSION_SECRET=your_session_secret_min_32_chars
@@ -511,7 +511,7 @@ npm run check
 
 ### Контакты
 
-- **Email**: support@example.com
+- **Email**: akovrigin@knp24.ru
 - **Issues**: [GitHub Issues](../../issues)
 
 ---
