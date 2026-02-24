@@ -1,0 +1,75 @@
+<%
+// Max Attempts Modal - params: userId, currentAttempts, maxAttempts, isBlocked
+var modalUserId = typeof userId !== 'undefined' ? userId : '';
+var modalCurrentAttempts = typeof currentAttempts !== 'undefined' ? currentAttempts : 0;
+var modalMaxAttempts = typeof maxAttempts !== 'undefined' ? maxAttempts : 3;
+var modalIsBlocked = typeof isBlocked !== 'undefined' ? isBlocked : false;
+var modalUniqueId = 'maxAttemptsModal-' + modalUserId;
+%>
+
+<div id="<%= modalUniqueId %>" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50" role="dialog" aria-modal="true" aria-labelledby="<%= modalUniqueId %>-title" aria-describedby="<%= modalUniqueId %>-description" data-modal="true">
+    <div class="security-card w-full max-w-md mx-4" role="document">
+        <div class="security-card-header">
+            <h3 id="<%= modalUniqueId %>-title" class="text-xl font-bold flex items-center gap-2">
+                <svg class="w-6 h-6 text-security-warning" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                </svg>
+                <%= modalIsBlocked ? 'Пользователь заблокирован' : 'Лимит попыток' %>
+            </h3>
+            <button type="button" class="text-gray-400 hover:text-white transition-colors" onclick="document.getElementById('<%= modalUniqueId %>').classList.add('hidden')" aria-label="Закрыть модальное окно">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                </svg>
+            </button>
+        </div>
+        <div class="security-card-body">
+            <p id="<%= modalUniqueId %>-description" class="text-gray-300 mb-4">
+                <%= modalIsBlocked ? 'Пользователь исчерпал максимальное количество попыток и был заблокирован.' : 'Управление максимальным количеством попыток для прохождения курса.' %>
+            </p>
+            
+            <div class="mb-4 p-3 bg-cyber-slate/20 rounded border border-cyber-slate/30">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-gray-400">Использовано попыток:</span>
+                    <span class="font-mono <%= modalCurrentAttempts >= modalMaxAttempts ? 'text-security-danger' : 'text-security-info' %>">
+                        <%= modalCurrentAttempts %> / <%= modalMaxAttempts %>
+                    </span>
+                </div>
+                <div class="progress-cyber">
+                    <div class="progress-bar <%= modalCurrentAttempts >= modalMaxAttempts ? 'danger' : modalCurrentAttempts >= modalMaxAttempts - 1 ? 'warning' : 'info' %>"
+                         style="width: <%= (modalCurrentAttempts / modalMaxAttempts) * 100 %>%"
+                         role="progressbar"
+                         aria-valuenow="<%= (modalCurrentAttempts / modalMaxAttempts) * 100 %>"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+                    </div>
+                </div>
+            </div>
+
+            <% if (!modalIsBlocked) { %>
+                <form method="POST" action="/admin/users/<%= modalUserId %>/max-attempts" class="space-y-4">
+                    <div>
+                        <label for="maxAttempts" class="block text-sm font-medium text-gray-300 mb-2">Максимальное количество попыток</label>
+                        <input type="number" id="maxAttempts" name="maxAttempts" min="1" max="10" value="<%= modalMaxAttempts %>" class="input-cyber w-full" required aria-describedby="maxAttemptsHelp">
+                        <span id="maxAttemptsHelp" class="text-xs text-gray-500 mt-1">Допустимые значения: от 1 до 10</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" class="btn-primary flex-1">Сохранить</button>
+                        <button type="button" class="btn-outline flex-1" onclick="document.getElementById('<%= modalUniqueId %>').classList.add('hidden')">Отмена</button>
+                    </div>
+                </form>
+            <% } else { %>
+                <form method="POST" action="/admin/users/<%= modalUserId %>/unblock" class="space-y-4">
+                    <div class="p-3 bg-security-danger/10 border border-security-danger/30 rounded">
+                        <p class="text-security-danger text-sm"><strong>Внимание:</strong> Разблокировка сбросит счетчик попыток.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" class="btn-success flex-1">Разблокировать пользователя</button>
+                        <button type="button" class="btn-outline flex-1" onclick="document.getElementById('<%= modalUniqueId %>').classList.add('hidden')">Отмена</button>
+                    </div>
+                </form>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<script src="/js/modals.js" defer></script>

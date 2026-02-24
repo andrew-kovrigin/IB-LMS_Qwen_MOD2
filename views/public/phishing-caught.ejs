@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ Фишинговая атака обнаружена | АО "КНП" КиберГигиена</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <link href="/css/tailwind.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .phishing-bg {
+            background-image: 
+                radial-gradient(circle at 30% 50%, rgba(239, 68, 68, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+                linear-gradient(rgba(10, 14, 23, 0.98), rgba(10, 14, 23, 0.98)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ef4444' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="phishing-bg">
+
+    <div class="min-h-screen flex items-center justify-center py-12 px-4">
+        <div class="max-w-2xl w-full">
+            <!-- Phishing Alert Card -->
+            <div class="phishing-alert mb-6">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <svg class="w-12 h-12 text-security-danger animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-security-danger mb-2">
+                            ⚠️ Осторожно! Фишинговая атака!
+                        </h3>
+                        <p class="text-gray-300">
+                            Вы ввели конфиденциальные данные на поддельном сайте.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Info Card -->
+            <div class="security-card danger">
+                <div class="security-card-body p-8">
+                    <!-- Icon -->
+                    <div class="text-center mb-6">
+                        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-security-danger/20 to-security-warning/20 border-2 border-security-danger/50 mb-4 shadow-security-danger animate-pulse">
+                            <svg class="w-10 h-10 text-security-danger" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.488 9.647 8 11.318 4.512-1.671 8-6.093 8-11.318 0-.682-.057-1.35-.166-2.002A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mb-2">Это учебная симуляция</h2>
+                        <p class="text-gray-400">Вы стали жертвой фишинговой атаки в учебной среде</p>
+                    </div>
+
+                    <!-- Info Boxes -->
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-cyber-gray/50 border border-cyber-slate/50 rounded-lg p-4">
+                            <h4 class="font-bold text-security-warning mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                Что произошло
+                            </h4>
+                            <p class="text-gray-400 text-sm">
+                                Вы перешли по фишинговой ссылке и ввели свои данные на поддельной странице.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-cyber-gray/50 border border-cyber-slate/50 rounded-lg p-4">
+                            <h4 class="font-bold text-security-danger mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                                </svg>
+                                В реальности
+                            </h4>
+                            <p class="text-gray-400 text-sm">
+                                Злоумышленники получили бы ваш пароль и доступ к корпоративным системам.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="bg-gradient-to-r from-security-shield/10 to-security-cyber/10 border border-security-shield/30 rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-security-shield mb-4 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.488 9.647 8 11.318 4.512-1.671 8-6.093 8-11.318 0-.682-.057-1.35-.166-2.002A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                            Рекомендации по безопасности
+                        </h4>
+                        <ul class="space-y-3 text-sm text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="security-badge safe flex-shrink-0 mt-0.5">✓</span>
+                                <span><strong>Всегда проверяйте URL</strong> сайта перед вводом конфиденциальных данных</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="security-badge safe flex-shrink-0 mt-0.5">✓</span>
+                                <span><strong>Обращайте внимание на адрес отправителя</strong> в письмах</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="security-badge safe flex-shrink-0 mt-0.5">✓</span>
+                                <span><strong>Не переходите по подозрительным ссылкам</strong> без проверки</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="security-badge safe flex-shrink-0 mt-0.5">✓</span>
+                                <span><strong>Пройдите курс "Основы информационной безопасности"</strong> для повышения грамотности</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Stats (если доступны) -->
+                    <% if (typeof campaignStats !== 'undefined' && campaignStats) { %>
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="text-center p-4 bg-cyber-gray/50 border border-cyber-slate/50 rounded-lg">
+                            <div class="text-2xl font-bold text-security-danger"><%= campaignStats.totalClicks || 0 %></div>
+                            <div class="text-xs text-gray-500 mt-1">Кликов по ссылке</div>
+                        </div>
+                        <div class="text-center p-4 bg-cyber-gray/50 border border-cyber-slate/50 rounded-lg">
+                            <div class="text-2xl font-bold text-security-warning"><%= campaignStats.submittedData || 0 %></div>
+                            <div class="text-xs text-gray-500 mt-1">Ввели данные</div>
+                        </div>
+                        <div class="text-center p-4 bg-cyber-gray/50 border border-cyber-slate/50 rounded-lg">
+                            <div class="text-2xl font-bold text-security-info"><%= campaignStats.reportedPhishing || 0 %></div>
+                            <div class="text-xs text-gray-500 mt-1">Сообщили о фишинге</div>
+                        </div>
+                    </div>
+                    <% } %>
+
+                    <!-- Action Button -->
+                    <div class="text-center">
+                        <a href="/" class="btn-primary px-8 py-3 inline-flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H9a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
+                            </svg>
+                            Вернуться на главную
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Educational Note -->
+            <div class="mt-6 text-center">
+                <p class="text-gray-500 text-sm">
+                    💡 Эта симуляция помогает вам распознать фишинговые атаки в будущем
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+        // Phishing simulation script
+    </script>
+</body>
+</html>

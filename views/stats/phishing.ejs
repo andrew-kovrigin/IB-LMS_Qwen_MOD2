@@ -1,0 +1,445 @@
+<%- include('../partials/header') %>
+
+<!-- Page Header -->
+<div class="mb-6" role="banner">
+    <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+        <svg class="w-8 h-8 text-security-danger" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+        </svg>
+        Статистика фишинговых кампаний
+    </h2>
+    <p class="text-gray-400 text-sm mt-1">Аналитика фишинговых симуляций и уязвимостей</p>
+</div>
+
+<!-- Date Filter Partial -->
+<% const includeObj_1 = { action: '/stats/phishing', 
+    startDate: startDate, 
+    endDate: endDate,
+    resetUrl: '/stats/phishing' }; %>
+<%- include('../partials/_date-filter', includeObj_1) %>
+
+<!-- Metrics Row -->
+<div class="grid md:grid-cols-4 gap-4 mb-6" role="region" aria-label="Основные метрики фишинга">
+    <div>
+        <%- include('../partials/_metric-card', { 
+            title: 'Всего кампаний',
+            value: stats.campaignStats.total,
+            icon: 'phishing',
+            iconColor: 'danger',
+            details: [
+                { label: 'Отправлено', value: stats.campaignStats.sent, color: 'safe' },
+                { label: 'В работе', value: stats.campaignStats.scheduled, color: 'warning' },
+                { label: 'Черновики', value: stats.campaignStats.draft, color: 'info' }
+            ]
+        }) %>
+    </div>
+
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h5 class="font-medium flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-warning" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0zM2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                    </svg>
+                    Открытие писем
+                </h5>
+            </div>
+            <div class="security-card-body text-center">
+                <div class="text-3xl font-bold text-gray-500 mb-2">N/A</div>
+                <p class="text-xs text-gray-500">Отслеживание открытия<br>не поддерживается</p>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <%
+        var totalSentForClicks = 0;
+        var totalClicked = 0;
+        stats.campaignPerformance.forEach(function(c) {
+            totalSentForClicks += c.sent_count;
+            totalClicked += c.clicked_count;
+        });
+        var clickRate = totalSentForClicks > 0 ? Math.round((totalClicked / totalSentForClicks) * 100) : 0;
+        %>
+        <%- include('../partials/_metric-card', { 
+            title: 'Процент кликов',
+            value: clickRate + '%',
+            icon: 'cyber',
+            iconColor: 'warning',
+            details: [
+                { label: 'Средний показатель', value: 'по всем кампаниям', color: 'info' }
+            ]
+        }) %>
+    </div>
+
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h5 class="font-medium flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M3 3a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0z"/>
+                    </svg>
+                    Распределение по статусу
+                </h5>
+            </div>
+            <div class="security-card-body" role="list" aria-label="Распределение кампаний по статусу">
+                <% stats.campaignStatus.forEach(function(status) { 
+                    var percent = stats.campaignStats.total > 0 ? Math.round((status.count / stats.campaignStats.total) * 100) : 0;
+                %>
+                    <div class="flex justify-between py-2 border-b border-cyber-slate/20 last:border-0" role="listitem">
+                        <span class="text-gray-400"><%- status.status %>:</span>
+                        <span class="text-security-info font-mono"><%= status.count %> (<%= percent %>%)</span>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Top Campaign & Performance -->
+<div class="grid md:grid-cols-2 gap-4">
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-safe" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    Производительность кампаний
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.campaignPerformance && stats.campaignPerformance.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Производительность кампаний">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Кампания</th>
+                                    <th scope="col" class="text-center">Отправлено</th>
+                                    <th scope="col" class="text-center">Кликов</th>
+                                    <th scope="col" class="text-center">Процент</th>
+                                    <th scope="col" class="text-center">Отправок</th>
+                                    <th scope="col">Учетные данные</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.campaignPerformance.slice(0, 10).forEach(function(campaign) { %>
+                                <tr>
+                                    <td class="font-medium"><%- campaign.name.length > 25 ? campaign.name.substring(0, 25) + '...' : campaign.name %></td>
+                                    <td class="text-center"><span class="security-badge info"><%= campaign.sent_count %></span></td>
+                                    <td class="text-center"><span class="security-badge warning"><%= campaign.clicked_count %></span></td>
+                                    <td class="text-center">
+                                        <span class="text-security-cyber font-mono"><%= campaign.click_rate %>%</span>
+                                    </td>
+                                    <td class="text-center"><span class="security-badge safe"><%= campaign.submitted_count %></span></td>
+                                    <td>
+                                        <% if (campaign.usernames_submitted || campaign.passwords_submitted) { %>
+                                            <button 
+                                                type="button"
+                                                class="text-xs text-security-info hover:underline"
+                                                onclick="document.getElementById('campaign-details-<%= campaign.id %>').classList.toggle('hidden')"
+                                                aria-expanded="false"
+                                                aria-controls="campaign-details-<%= campaign.id %>"
+                                            >
+                                                Просмотреть данные
+                                            </button>
+                                            <div id="campaign-details-<%= campaign.id %>" class="hidden mt-1 p-2 bg-cyber-slate/20 rounded text-xs">
+                                                <% if (campaign.usernames_submitted) { %>
+                                                    <div><strong>Логины:</strong> <%- campaign.usernames_submitted %></div>
+                                                <% } %>
+                                                <% if (campaign.passwords_submitted) { %>
+                                                    <div><strong>Пароли:</strong> <%- campaign.passwords_submitted %></div>
+                                                <% } %>
+                                            </div>
+                                        <% } else { %>
+                                            <span class="text-gray-500">Нет данных</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_2 = { icon: 'phishing',
+                        title: 'Нет кампаний',
+                        message: 'Информация о фишинговых кампаниях отсутствует',
+                        colSpan: 6 }; %>
+<%- include('../partials/_empty-state', includeObj_2) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-cyber" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                        <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm9.707 5.707a1 1 0 00-1.414-1.414L9 12.586l-1.293-1.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    Использование шаблонов
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.templateUsage && stats.templateUsage.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Использование шаблонов">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Шаблон письма</th>
+                                    <th scope="col">Шаблон страницы</th>
+                                    <th scope="col" class="text-center">Использований</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.templateUsage.slice(0, 10).forEach(function(template) { %>
+                                <tr>
+                                    <td><%- template.email_template_name || 'Нет' %></td>
+                                    <td><%- template.page_template_name || 'Нет' %></td>
+                                    <td class="text-center">
+                                        <span class="security-badge cyber"><%= template.usage_count %></span>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_3 = { icon: 'document',
+                        title: 'Нет шаблонов',
+                        message: 'Информация об использовании шаблонов отсутствует',
+                        colSpan: 3 }; %>
+<%- include('../partials/_empty-state', includeObj_3) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Results & Trend -->
+<div class="mt-4">
+    <div>
+        <div class="security-card">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                    </svg>
+                    Результаты пользователей
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.userPhishingResults && stats.userPhishingResults.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Результаты пользователей">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Имя</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col" class="text-center">Участия</th>
+                                    <th scope="col" class="text-center">Кликов</th>
+                                    <th scope="col" class="text-center">Процент</th>
+                                    <th scope="col" class="text-center">Отправок</th>
+                                    <th scope="col">Учетные данные</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.userPhishingResults.slice(0, 15).forEach(function(user) { %>
+                                <tr>
+                                    <td class="font-medium"><%- user.full_name %></td>
+                                    <td class="text-gray-400"><%- user.email %></td>
+                                    <td class="text-center"><span class="text-gray-400"><%= user.campaigns_participated %></span></td>
+                                    <td class="text-center"><span class="security-badge warning"><%= user.clicked_count %></span></td>
+                                    <td class="text-center"><span class="text-security-cyber font-mono"><%= user.click_rate %>%</span></td>
+                                    <td class="text-center"><span class="security-badge danger"><%= user.submitted_count %></span></td>
+                                    <td>
+                                        <% if (user.usernames_submitted || user.passwords_submitted) { %>
+                                            <button 
+                                                type="button"
+                                                class="text-xs text-security-info hover:underline"
+                                                onclick="document.getElementById('user-details-<%= user.id %>').classList.toggle('hidden')"
+                                                aria-expanded="false"
+                                                aria-controls="user-details-<%= user.id %>"
+                                            >
+                                                Просмотреть данные
+                                            </button>
+                                            <div id="user-details-<%= user.id %>" class="hidden mt-1 p-2 bg-cyber-slate/20 rounded text-xs">
+                                                <% if (user.usernames_submitted) { %>
+                                                    <div><strong>Логины:</strong> <%- user.usernames_submitted %></div>
+                                                <% } %>
+                                                <% if (user.passwords_submitted) { %>
+                                                    <div><strong>Пароли:</strong> <%- user.passwords_submitted %></div>
+                                                <% } %>
+                                            </div>
+                                        <% } else { %>
+                                            <span class="text-gray-500">Нет данных</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_4 = { icon: 'users',
+                        title: 'Нет результатов',
+                        message: 'Результаты пользователей по фишинговым кампаниям отсутствуют',
+                        colSpan: 7 }; %>
+<%- include('../partials/_empty-state', includeObj_4) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Phishing Trend & Top Vulnerable Users -->
+<div class="grid md:grid-cols-2 gap-4 mt-4">
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-danger" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M3 3a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0z"/>
+                    </svg>
+                    Тренд по кампаниям (30 дней)
+                </h4>
+            </div>
+            <div class="security-card-body">
+                <canvas id="phishingTrendChart" role="img" aria-label="График тренда фишинговых кампаний за последние 30 дней"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-warning" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    Самые уязвимые пользователи
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <%
+                var vulnerableUsers = stats.userPhishingResults
+                    .filter(function(user) { return user.submitted_count > 0; })
+                    .sort(function(a, b) { return b.submission_rate - a.submission_rate; })
+                    .slice(0, 10);
+                %>
+                <% if (vulnerableUsers.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Самые уязвимые пользователи">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Имя</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col" class="text-center">Кликов</th>
+                                    <th scope="col" class="text-center">Отправок</th>
+                                    <th scope="col" class="text-center">Процент</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% vulnerableUsers.forEach(function(user) { %>
+                                <tr>
+                                    <td class="font-medium"><%- user.full_name %></td>
+                                    <td class="text-gray-400"><%- user.email %></td>
+                                    <td class="text-center"><span class="security-badge warning"><%= user.clicked_count %></span></td>
+                                    <td class="text-center"><span class="security-badge danger"><%= user.submitted_count %></span></td>
+                                    <td class="text-center">
+                                        <span class="text-security-danger font-mono"><%= user.submission_rate %>%</span>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_5 = { icon: 'shield',
+                        title: 'Нет уязвимых пользователей',
+                        message: 'Пользователи не отправляли свои учетные данные',
+                        colSpan: 5 }; %>
+<%- include('../partials/_empty-state', includeObj_5) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Phishing trend chart
+    (function() {
+        var phishingTrendCtx = document.getElementById('phishingTrendChart');
+        if (phishingTrendCtx) {
+            var phishingTrendData = {
+                labels: [
+                    <% stats.phishingTrend.slice(0, 10).forEach(function(day, index) { %>
+                        '<%= day.date %>'<%= index < Math.min(stats.phishingTrend.length, 10) - 1 ? ',' : '' %>
+                    <% }) %>
+                ],
+                datasets: [{
+                    label: 'Новые кампании',
+                    data: [
+                        <% stats.phishingTrend.slice(0, 10).forEach(function(day, index) { %>
+                            <%= day.new_campaigns %><%= index < Math.min(stats.phishingTrend.length, 10) - 1 ? ',' : '' %>
+                        <% }) %>
+                    ],
+                    borderColor: 'rgb(255, 99, 132)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    tension: 0.1
+                }, {
+                    label: 'Отправлено',
+                    data: [
+                        <% stats.phishingTrend.slice(0, 10).forEach(function(day, index) { %>
+                            <%= day.sent_count %><%= index < Math.min(stats.phishingTrend.length, 10) - 1 ? ',' : '' %>
+                        <% }) %>
+                    ],
+                    borderColor: 'rgb(54, 162, 235)',
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    tension: 0.1
+                }]
+            };
+
+            new Chart(phishingTrendCtx, {
+                type: 'line',
+                data: phishingTrendData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#9CA3AF'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#9CA3AF'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#E5E7EB'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    })();
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,157 @@
+<%- include('../partials/header') %>
+
+<!-- Page Header -->
+<div class="mb-6" role="banner">
+    <div class="flex justify-between items-center">
+        <div>
+            <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                <svg class="w-8 h-8 text-security-cyber" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+                </svg>
+                <%- title %>
+            </h2>
+            <p class="text-gray-400 text-sm mt-1">Детальная информация о потоке <%- stats.flow.name %></p>
+        </div>
+        <a href="/stats/flows" class="btn-outline flex items-center gap-2" aria-label="Вернуться к списку потоков">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+            </svg>
+            Назад к статистике потоков
+        </a>
+    </div>
+</div>
+
+<!-- Date Filter Partial -->
+<% const includeObj_1 = { action: '/stats/flows/' + stats.flow.id, 
+    startDate: startDate, 
+    endDate: endDate,
+    resetUrl: '/stats/flows/' + stats.flow.id }; %>
+<%- include('../partials/_date-filter', includeObj_1) %>
+
+<!-- Course Stats in Flow -->
+<div class="mb-6">
+    <div>
+        <div class="security-card">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-shield" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4.001z"/>
+                    </svg>
+                    Статистика по курсам в потоке
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.courseStats && stats.courseStats.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Статистика по курсам в потоке">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Название курса</th>
+                                    <th scope="col" class="text-center">Назначено</th>
+                                    <th scope="col" class="text-center">Завершено</th>
+                                    <th scope="col" class="text-center">Процент</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.courseStats.forEach(function(course) { %>
+                                <tr>
+                                    <td class="font-medium"><%- course.title %></td>
+                                    <td class="text-center">
+                                        <span class="security-badge info"><%= course.assigned_users %></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="security-badge safe"><%= course.completed_users %></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <div class="progress-cyber w-20" role="progressbar" aria-valuenow="<%= course.completion_rate %>" aria-valuemin="0" aria-valuemax="100">
+                                                <div class="progress-bar <%= course.completion_rate >= 75 ? 'safe' : course.completion_rate >= 50 ? 'warning' : 'danger' %>" 
+                                                     style="width: <%= course.completion_rate %>%"></div>
+                                            </div>
+                                            <span class="text-xs font-mono <%= course.completion_rate >= 75 ? 'text-security-safe' : course.completion_rate >= 50 ? 'text-security-warning' : 'text-security-danger' %>">
+                                                <%= course.completion_rate %>%
+                                            </span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_2 = { icon: 'shield',
+                        title: 'Нет курсов в потоке',
+                        message: 'В этом потоке нет назначенных курсов',
+                        colSpan: 4 }; %>
+<%- include('../partials/_empty-state', includeObj_2) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Stats in Flow -->
+<div class="grid gap-4">
+    <div>
+        <div class="security-card">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                    </svg>
+                    Статистика по пользователям в потоке
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.userStats && stats.userStats.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Статистика по пользователям в потоке">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Пользователь</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col" class="text-center">Статус</th>
+                                    <th scope="col" class="text-center">Оценка</th>
+                                    <th scope="col" class="text-center">Курсы</th>
+                                    <th scope="col" class="text-center">Попытки</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.userStats.forEach(function(user) { %>
+                                <tr>
+                                    <td class="font-medium"><%- user.full_name %></td>
+                                    <td class="text-gray-400"><%- user.email %></td>
+                                    <td class="text-center">
+                                        <span class="security-badge <%= user.status === 'completed' ? 'safe' : user.status === 'in_progress' ? 'info' : 'warning' %>" role="status">
+                                            <%- user.status %>
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="text-security-cyber font-mono"><%= user.score %></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="text-gray-400"><%= user.courses_completed %> / <%= user.courses_total %></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="text-xs font-mono <%= user.attempts_used >= user.max_attempts ? 'text-security-danger' : 'text-security-info' %>">
+                                            <%= user.attempts_used || 0 %> / <%= user.max_attempts || 3 %>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_3 = { icon: 'users',
+                        title: 'Нет пользователей',
+                        message: 'В поток не назначены пользователи',
+                        colSpan: 6 }; %>
+<%- include('../partials/_empty-state', includeObj_3) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

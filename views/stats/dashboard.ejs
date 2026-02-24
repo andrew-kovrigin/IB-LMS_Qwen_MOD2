@@ -1,0 +1,331 @@
+<%- include('../partials/header') %>
+
+<!-- Page Header -->
+<div class="flex justify-between items-center mb-6" role="banner">
+    <div>
+        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <svg class="w-8 h-8 text-security-cyber" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/>
+                <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/>
+            </svg>
+            Статистика системы
+        </h2>
+        <p class="text-gray-400 text-sm mt-1">Обзор показателей обучения и фишинговых симуляций</p>
+    </div>
+    <a href="/stats/export?startDate=<%= encodeURIComponent(startDate || '') %>&endDate=<%= encodeURIComponent(endDate || '') %>" class="btn-success flex items-center gap-2">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
+        </svg>
+        Экспорт в Excel
+    </a>
+</div>
+
+<!-- Date Filter Partial -->
+<% const dateFilterData = {
+    action: '/stats',
+    startDate: startDate,
+    endDate: endDate,
+    resetUrl: '/stats'
+}; %>
+<%- include('../partials/_date-filter', dateFilterData) %>
+
+<!-- Metrics Row -->
+<div class="grid grid-cols-4 gap-4 mb-6" role="region" aria-label="Основные метрики">
+    <div>
+        <% const usersMetric = {
+            title: 'Пользователи',
+            value: stats.users.total,
+            icon: 'users',
+            iconColor: 'info',
+            details: [
+                { label: 'Админов', value: stats.users.admins, color: 'info' },
+                { label: 'Менеджеров', value: stats.users.managers, color: 'warning' },
+                { label: 'Студентов', value: stats.users.students, color: 'safe' }
+            ]
+        }; %>
+        <%- include('../partials/_metric-card', usersMetric) %>
+    </div>
+
+    <div>
+        <% const coursesMetric = {
+            title: 'Курсы',
+            value: stats.courses.total,
+            icon: 'shield',
+            iconColor: 'shield',
+            details: [
+                { label: 'Активных', value: stats.courses.active, color: 'safe' },
+                { label: 'Неактивных', value: stats.courses.inactive, color: 'warning' }
+            ]
+        }; %>
+        <%- include('../partials/_metric-card', coursesMetric) %>
+    </div>
+
+    <div>
+        <% const assignmentsMetric = {
+            title: 'Назначения',
+            value: stats.assignments.total,
+            icon: 'assignment',
+            iconColor: 'safe',
+            details: [
+                { label: 'Завершено', value: stats.assignments.completed, color: 'safe' },
+                { label: 'Процент', value: stats.assignments.completionRate + '%', color: 'cyber' }
+            ]
+        }; %>
+        <%- include('../partials/_metric-card', assignmentsMetric) %>
+    </div>
+
+    <div>
+        <% const phishingMetric = {
+            title: 'Фишинг',
+            value: stats.phishing.totalCampaigns,
+            icon: 'phishing',
+            iconColor: 'danger',
+            details: [
+                { label: 'Кликнули', value: stats.phishing.clickRate + '%', color: 'warning' },
+                { label: 'Отправлено', value: stats.phishing.sent, color: 'info' }
+            ]
+        }; %>
+        <%- include('../partials/_metric-card', phishingMetric) %>
+    </div>
+</div>
+
+<!-- Course Progress & Quick Access -->
+<div class="grid grid-cols-2 gap-4 mt-4">
+    <!-- Course Progress Table -->
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-cyber" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                        <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+                    </svg>
+                    Прогресс по курсам
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.courseProgress && stats.courseProgress.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Прогресс по курсам">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Курс</th>
+                                    <th scope="col">Назначено</th>
+                                    <th scope="col">Завершено</th>
+                                    <th scope="col">Процент</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.courseProgress.forEach(function(course) {
+                                    var percent = course.assigned_count > 0 ? Math.round((course.completed_count / course.assigned_count) * 100) : 0;
+                                    var percentClass = getProgressColor(percent);
+                                    var percentTextClass = getPercentTextColor(percent);
+                                %>
+                                <tr>
+                                    <td class="font-medium"><%- truncate(course.title, 35) %></td>
+                                    <td>
+                                        <span class="security-badge info" role="status"><%= course.assigned_count %></span>
+                                    </td>
+                                    <td>
+                                        <span class="security-badge safe" role="status"><%= course.completed_count %></span>
+                                    </td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="progress-cyber w-20" role="progressbar" aria-valuenow="<%= percent %>" aria-valuemin="0" aria-valuemax="100" aria-label="Процент завершения: <%= percent %>%">
+                                                <div class="progress-bar <%= percentClass %>" style="width: <%= percent %>%"></div>
+                                            </div>
+                                            <span class="text-xs font-mono <%= percentTextClass %>"><%= percent %>%</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const emptyState = {
+                        icon: 'document',
+                        title: 'Нет данных о курсах',
+                        message: 'Информация о прогрессе курсов отсутствует',
+                        colSpan: 4
+                    }; %>
+                    <%- include('../partials/_empty-state', emptyState) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Access -->
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/>
+                    </svg>
+                    Детальная статистика
+                </h4>
+            </div>
+            <div class="security-card-body">
+                <div class="grid grid-cols-2 gap-3" role="navigation" aria-label="Навигация по статистике">
+                    <a href="/stats/users" class="security-card warning hover:border-security-info/50 transition-all" aria-label="Перейти к статистике пользователей">
+                        <div class="security-card-body text-center py-4">
+                            <svg class="w-8 h-8 mx-auto text-security-info mb-2" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            <h5 class="font-medium text-white">Пользователи</h5>
+                            <p class="text-xs text-gray-500 mt-1">Статистика по ролям</p>
+                        </div>
+                    </a>
+
+                    <a href="/stats/courses" class="security-card safe hover:border-security-shield/50 transition-all" aria-label="Перейти к статистике курсов">
+                        <div class="security-card-body text-center py-4">
+                            <svg class="w-8 h-8 mx-auto text-security-shield mb-2" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4.001z"/>
+                            </svg>
+                            <h5 class="font-medium text-white">Курсы</h5>
+                            <p class="text-xs text-gray-500 mt-1">Успеваемость</p>
+                        </div>
+                    </a>
+
+                    <a href="/stats/phishing" class="security-card danger hover:border-security-danger/50 transition-all" aria-label="Перейти к статистике фишинга">
+                        <div class="security-card-body text-center py-4">
+                            <svg class="w-8 h-8 mx-auto text-security-danger mb-2" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            <h5 class="font-medium text-white">Фишинг</h5>
+                            <p class="text-xs text-gray-500 mt-1">Кампании и клики</p>
+                        </div>
+                    </a>
+
+                    <a href="/stats/flows" class="security-card info hover:border-security-cyber/50 transition-all" aria-label="Перейти к статистике потоков">
+                        <div class="security-card-body text-center py-4">
+                            <svg class="w-8 h-8 mx-auto text-security-cyber mb-2" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+                            </svg>
+                            <h5 class="font-medium text-white">Потоки</h5>
+                            <p class="text-xs text-gray-500 mt-1">Группы и назначения</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="grid grid-cols-3 gap-4 mt-4" role="region" aria-label="Последняя активность">
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                    </svg>
+                    Последние пользователи
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.latestUsers && stats.latestUsers.length > 0) { %>
+                    <ul class="list-group list-group-flush" role="list" aria-label="Список последних пользователей">
+                        <% stats.latestUsers.forEach(function(user) { 
+                            var badgeClass = user.role === 'admin' ? 'info' : user.role === 'manager' ? 'warning' : 'safe';
+                        %>
+                        <li class="list-group-item bg-transparent border-cyber-slate/30 text-gray-300 py-3" role="listitem">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium"><%- user.full_name %></div>
+                                    <div class="text-xs text-gray-500 font-mono"><%- user.email %></div>
+                                </div>
+                                <span class="security-badge <%= badgeClass %>" role="status" aria-label="Роль: <%- user.role %>">
+                                    <%- user.role %>
+                                </span>
+                            </div>
+                        </li>
+                        <% }) %>
+                    </ul>
+                <% } else { %>
+                    <div class="p-4 text-center text-gray-500">
+                        <p>Нет данных о пользователях</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-shield" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4.001z"/>
+                    </svg>
+                    Последние курсы
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.latestCourses && stats.latestCourses.length > 0) { %>
+                    <ul class="list-group list-group-flush" role="list" aria-label="Список последних курсов">
+                        <% stats.latestCourses.forEach(function(course) { %>
+                        <li class="list-group-item bg-transparent border-cyber-slate/30 text-gray-300 py-3" role="listitem">
+                            <div>
+                                <div class="font-medium"><%- truncate(course.title, 50) %></div>
+                                <div class="text-xs text-gray-500 mt-1">
+                                    <%- course.description ? truncate(course.description, 50) : 'Без описания' %>
+                                </div>
+                                <span class="security-badge <%= getStatusBadgeClass(course.is_active ? 'active' : 'inactive') %> mt-2 inline-block" role="status" aria-label="Статус: <%= course.is_active ? 'Активен' : 'Неактивен' %>">
+                                    <%- course.is_active ? 'Активен' : 'Неактивен' %>
+                                </span>
+                            </div>
+                        </li>
+                        <% }) %>
+                    </ul>
+                <% } else { %>
+                    <div class="p-4 text-center text-gray-500">
+                        <p>Нет данных о курсах</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-danger" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                    </svg>
+                    Последние кампании
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.latestCampaigns && stats.latestCampaigns.length > 0) { %>
+                    <ul class="list-group list-group-flush" role="list" aria-label="Список последних кампаний">
+                        <% stats.latestCampaigns.forEach(function(campaign) { %>
+                        <li class="list-group-item bg-transparent border-cyber-slate/30 text-gray-300 py-3" role="listitem">
+                            <div>
+                                <div class="font-medium"><%- truncate(campaign.name, 50) %></div>
+                                <div class="text-xs text-gray-500 mt-1">
+                                    Статус:
+                                    <span class="security-badge <%= getStatusBadgeClass(campaign.status) %>" role="status" aria-label="Статус: <%- campaign.status %>">
+                                        <%- campaign.status %>
+                                    </span>
+                                </div>
+                            </div>
+                        </li>
+                        <% }) %>
+                    </ul>
+                <% } else { %>
+                    <div class="p-4 text-center text-gray-500">
+                        <p>Нет данных о кампаниях</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

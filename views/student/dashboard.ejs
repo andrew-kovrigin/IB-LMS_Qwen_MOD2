@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои курсы | АО "КНП" КиберГигиена</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <link href="/css/tailwind.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .login-bg {
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                linear-gradient(rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.95)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2306b6d4' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="bg-cyber-black min-h-screen flex flex-col">
+    <%- include('../partials/header') %>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        <!-- Page Header -->
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                    <svg class="w-8 h-8 text-security-shield" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4.001z"/>
+                    </svg>
+                    Мои курсы
+                </h2>
+                <p class="text-gray-400 text-sm mt-1">Ваши назначенные курсы и прогресс обучения</p>
+            </div>
+        </div>
+
+        <!-- Courses List -->
+        <% if (enrollments.length > 0) { %>
+            <div class="grid grid-cols-3 gap-4">
+                <% enrollments.forEach(e => { %>
+                    <a href="/student/assignment/<%= e.assignment_id %>/course/<%= e.course_id %>" class="block group">
+                        <div class="security-card safe h-full hover:border-security-cyber/70 transition-all duration-300">
+                            <div class="security-card-body">
+                                <!-- Course Header -->
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-security-shield/20 to-security-cyber/20 border border-security-cyber/30 flex items-center justify-center">
+                                            <svg class="w-6 h-6 text-security-cyber" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4.001z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h5 class="font-bold text-white group-hover:text-security-cyber transition-colors">
+                                                <%= e.title %>
+                                            </h5>
+                                            <span class="security-badge <%= e.status === 'completed' ? 'safe' : e.status === 'in_progress' ? 'warning' : 'info' %>">
+                                                <%= e.status === 'completed' ? '✅ Завершён' : e.status === 'in_progress' ? '📖 В процессе' : '🆕 Новый' %>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Description -->
+                                <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                                    <%= e.description || 'Нет описания' %>
+                                </p>
+                                
+                                <!-- Progress (если есть) -->
+                                <% if (e.progress) { %>
+                                    <div class="mb-3">
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-gray-500">Прогресс</span>
+                                            <span class="text-security-cyber font-mono"><%= e.progress %>%</span>
+                                        </div>
+                                        <div class="progress-cyber">
+                                            <div class="progress-bar <%= e.progress >= 75 ? 'safe' : e.progress >= 50 ? 'warning' : 'danger' %>" 
+                                                 style="width: <%= e.progress %>%"></div>
+                                        </div>
+                                    </div>
+                                <% } %>
+                                
+                                <!-- Footer -->
+                                <div class="flex items-center justify-between text-xs text-gray-500">
+                                    <span class="font-mono">ID: <%= e.assignment_id %></span>
+                                    <span class="flex items-center gap-1 group-hover:text-security-cyber transition-colors">
+                                        Начать
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <!-- Empty State -->
+            <div class="security-card">
+                <div class="security-card-body text-center py-16">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-cyber-gray border border-cyber-slate/50 mb-6">
+                        <svg class="w-10 h-10 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4.001z"/>
+                        </svg>
+                    </div>
+                    <h5 class="text-xl font-bold text-white mb-2">Нет доступных курсов</h5>
+                    <p class="text-gray-400 mb-6 max-w-md mx-auto">
+                        Вам пока не назначены курсы. Обратитесь к вашему менеджеру или администратору для назначения обучения.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-cyber-gray/50 border border-cyber-slate/50 rounded-lg">
+                        <svg class="w-4 h-4 text-security-info" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-gray-400 text-sm">Курсы появятся здесь, когда вам их назначат</span>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

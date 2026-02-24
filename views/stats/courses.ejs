@@ -1,0 +1,378 @@
+<%- include('../partials/header') %>
+
+<!-- Page Header -->
+<div class="mb-6" role="banner">
+    <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+        <svg class="w-8 h-8 text-security-shield" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4.001z"/>
+        </svg>
+        Статистика курсов
+    </h2>
+    <p class="text-gray-400 text-sm mt-1">Аналитика успеваемости и прогресса по курсам</p>
+</div>
+
+<!-- Date Filter Partial -->
+<% const includeObj_1 = { action: '/stats/courses', 
+    startDate: startDate, 
+    endDate: endDate,
+    resetUrl: '/stats/courses' }; %>
+<%- include('../partials/_date-filter', includeObj_1) %>
+
+<!-- Metrics Row -->
+<div class="grid md:grid-cols-4 gap-4 mb-6" role="region" aria-label="Основные метрики курсов">
+    <div>
+        <%- include('../partials/_metric-card', { 
+            title: 'Всего курсов',
+            value: stats.courseStats.total,
+            icon: 'shield',
+            iconColor: 'cyber',
+            details: [
+                { label: 'Активных', value: stats.courseStats.active, color: 'safe' },
+                { label: 'Неактивных', value: stats.courseStats.inactive, color: 'warning' }
+            ]
+        }) %>
+    </div>
+
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h5 class="font-medium flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M3 3a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0z"/>
+                    </svg>
+                    Распределение по статусу
+                </h5>
+            </div>
+            <div class="security-card-body" role="list" aria-label="Распределение курсов по статусу">
+                <% stats.courseStatus.forEach(function(status) { 
+                    var percent = stats.courseStats.total > 0 ? Math.round((status.count / stats.courseStats.total) * 100) : 0;
+                %>
+                    <div class="flex justify-between py-2 border-b border-cyber-slate/20 last:border-0" role="listitem">
+                        <span class="text-gray-400"><%- status.status_name %>:</span>
+                        <span class="text-security-info font-mono"><%= status.count %> (<%= percent %>%)</span>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <%
+        var totalCompletionRate = 0;
+        var completionCount = 0;
+        stats.courseCompletion.forEach(function(course) {
+            if (course.completion_rate !== null) {
+                totalCompletionRate += course.completion_rate;
+                completionCount++;
+            }
+        });
+        var avgCompletionRate = completionCount > 0 ? Math.round(totalCompletionRate / completionCount) : 0;
+        %>
+        <%- include('../partials/_metric-card', { 
+            title: 'Среднее завершение',
+            value: avgCompletionRate + '%',
+            icon: 'chart',
+            iconColor: 'safe',
+            details: [
+                { label: 'На основе', value: completionCount + ' курсов', color: 'info' }
+            ]
+        }) %>
+    </div>
+
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h5 class="font-medium flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-safe" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    Самый популярный
+                </h5>
+            </div>
+            <div class="security-card-body">
+                <% if (stats.coursePopularity && stats.coursePopularity.length > 0) { 
+                    var topCourse = stats.coursePopularity[0];
+                %>
+                    <div class="text-center">
+                        <h6 class="font-bold text-white mb-2"><%- topCourse.title.length > 25 ? topCourse.title.substring(0, 25) + '...' : topCourse.title %></h6>
+                        <div class="flex justify-center gap-4 text-sm">
+                            <div>
+                                <span class="text-gray-500">Назначений:</span>
+                                <span class="text-security-info ml-1"><%= topCourse.assignment_count %></span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">Завершено:</span>
+                                <span class="text-security-safe ml-1"><%= topCourse.completion_rate %>%</span>
+                            </div>
+                        </div>
+                    </div>
+                <% } else { %>
+                    <div class="text-center text-gray-500 py-4">
+                        <p>Нет данных о курсах</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Course Popularity & Completion Rates -->
+<div class="grid gap-4">
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-cyber" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+                    </svg>
+                    Популярность курсов
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.coursePopularity && stats.coursePopularity.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Популярность курсов">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Курс</th>
+                                    <th scope="col">Назначено</th>
+                                    <th scope="col">Завершено</th>
+                                    <th scope="col">Процент</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.coursePopularity.slice(0, 10).forEach(function(course) { %>
+                                <tr>
+                                    <td class="font-medium"><%- course.title.length > 35 ? course.title.substring(0, 35) + '...' : course.title %></td>
+                                    <td><span class="security-badge info"><%= course.assignment_count %></span></td>
+                                    <td><span class="security-badge safe"><%= course.completed_count %></span></td>
+                                    <td><span class="text-security-cyber font-mono"><%= course.completion_rate %>%</span></td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_2 = { icon: 'document',
+                        title: 'Нет данных',
+                        message: 'Информация о популярности курсов отсутствует',
+                        colSpan: 4 }; %>
+<%- include('../partials/_empty-state', includeObj_2) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-safe" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    Процент завершения
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.courseCompletion && stats.courseCompletion.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Процент завершения курсов">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Курс</th>
+                                    <th scope="col">Всего</th>
+                                    <th scope="col">Завершено</th>
+                                    <th scope="col">Процент</th>
+                                    <th scope="col">Заблокировано</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.courseCompletion.slice(0, 10).forEach(function(course) { %>
+                                <tr>
+                                    <td class="font-medium"><%- course.title.length > 35 ? course.title.substring(0, 35) + '...' : course.title %></td>
+                                    <td><span class="text-gray-400"><%= course.total_assignments %></span></td>
+                                    <td><span class="security-badge safe"><%= course.completed_assignments %></span></td>
+                                    <td><span class="text-security-cyber font-mono"><%= course.completion_rate %>%</span></td>
+                                    <td><span class="security-badge danger"><%= course.blocked_assignments || 0 %></span></td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_3 = { icon: 'document',
+                        title: 'Нет данных',
+                        message: 'Информация о завершении курсов отсутствует',
+                        colSpan: 5 }; %>
+<%- include('../partials/_empty-state', includeObj_3) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Course Progress & Assignments -->
+<div class="grid gap-4 mt-4">
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                        <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm9.707 5.707a1 1 0 00-1.414-1.414L9 12.586l-1.293-1.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    Прогресс по страницам
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.courseProgress && stats.courseProgress.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Прогресс по страницам курсов">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Курс</th>
+                                    <th scope="col">Записей</th>
+                                    <th scope="col">Пользователей</th>
+                                    <th scope="col">Ср. прогресс</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.courseProgress.slice(0, 10).forEach(function(course) { %>
+                                <tr>
+                                    <td class="font-medium"><%- course.title.length > 35 ? course.title.substring(0, 35) + '...' : course.title %></td>
+                                    <td><span class="text-gray-400"><%= course.total_progress_records %></span></td>
+                                    <td><span class="security-badge info"><%= course.unique_users %></span></td>
+                                    <td><span class="text-security-cyber font-mono"><%= Math.round(course.avg_page_progress) %> стр.</span></td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_4 = { icon: 'document',
+                        title: 'Нет данных',
+                        message: 'Информация о прогрессе страниц отсутствует',
+                        colSpan: 4 }; %>
+<%- include('../partials/_empty-state', includeObj_4) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-warning" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                    </svg>
+                    Назначения курсов
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.courseAssignments && stats.courseAssignments.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Назначения курсов">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Курс</th>
+                                    <th scope="col">Поток</th>
+                                    <th scope="col">Назначено</th>
+                                    <th scope="col">Завершено</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.courseAssignments.slice(0, 15).forEach(function(assignment) { %>
+                                <tr>
+                                    <td class="font-medium"><%- assignment.title.length > 25 ? assignment.title.substring(0, 25) + '...' : assignment.title %></td>
+                                    <td><span class="text-gray-400"><%- assignment.flow_name || 'Нет' %></span></td>
+                                    <td><span class="security-badge info"><%= assignment.assignment_count %></span></td>
+                                    <td><span class="security-badge safe"><%= assignment.completed_count %></span></td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_5 = { icon: 'document',
+                        title: 'Нет назначений',
+                        message: 'Назначения курсов отсутствуют',
+                        colSpan: 4 }; %>
+<%- include('../partials/_empty-state', includeObj_5) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Course Progress -->
+<div class="grid gap-4 mt-4">
+    <div>
+        <div class="security-card">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-cyber" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                    </svg>
+                    Прогресс пользователей по курсам
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.userCourseProgress && stats.userCourseProgress.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Прогресс пользователей по курсам">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Пользователь</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Курс</th>
+                                    <th scope="col">Статус</th>
+                                    <th scope="col">Оценка</th>
+                                    <th scope="col">Страниц</th>
+                                    <th scope="col">Попытки</th>
+                                    <th scope="col">Заблокирован</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.userCourseProgress.forEach(function(progress) { %>
+                                <tr class="<%= progress.is_blocked ? 'border-l-2 border-security-danger' : '' %>">
+                                    <td class="font-medium"><%- progress.full_name %></td>
+                                    <td class="text-gray-400"><%- progress.email %></td>
+                                    <td><%- progress.course_title %></td>
+                                    <td>
+                                        <span class="security-badge <%= progress.course_status === 'completed' ? 'safe' : 'warning' %>" role="status">
+                                            <%- progress.course_status %>
+                                        </span>
+                                    </td>
+                                    <td><span class="text-gray-400"><%= progress.test_score || 'Нет данных' %></span></td>
+                                    <td><span class="text-gray-400"><%= progress.pages_completed %></span></td>
+                                    <td>
+                                        <span class="text-xs font-mono <%= progress.attempts_used >= progress.max_attempts ? 'text-security-danger' : 'text-security-info' %>">
+                                            <%= progress.attempts_used %> / <%= progress.max_attempts %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <% if (progress.is_blocked) { %>
+                                            <span class="security-badge danger" role="status">Да</span>
+                                        <% } else { %>
+                                            <span class="text-gray-500">Нет</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_6 = { icon: 'users',
+                        title: 'Нет пользователей',
+                        message: 'Прогресс пользователей по курсам отсутствует',
+                        colSpan: 8 }; %>
+<%- include('../partials/_empty-state', includeObj_6) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

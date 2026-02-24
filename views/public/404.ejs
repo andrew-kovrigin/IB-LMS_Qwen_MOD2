@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Страница не найдена | АО "КНП" КиберГигиена</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <link href="/css/tailwind.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .error-bg {
+      background-image: 
+        radial-gradient(circle at 50% 30%, rgba(239, 68, 68, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+        linear-gradient(rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.95)),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2306b6d4' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+      background-size: cover;
+    }
+  </style>
+</head>
+<body class="error-bg min-h-screen flex items-center justify-center">
+  
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <div class="max-w-3xl mx-auto text-center">
+      <!-- Animated 404 -->
+      <div class="mb-8">
+        <div class="inline-block relative">
+          <h1 class="text-9xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-security-danger via-security-warning to-security-danger animate-pulse">
+            404
+          </h1>
+          <div class="absolute inset-0 blur-3xl opacity-30 bg-gradient-to-r from-security-danger via-security-warning to-security-danger"></div>
+        </div>
+      </div>
+      
+      <!-- Error Message -->
+      <h2 class="text-3xl font-bold text-white mb-4">
+        🚫 Страница не найдена
+      </h2>
+      
+      <% if (typeof path !== 'undefined') { %>
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-cyber-gray/50 border border-cyber-slate/50 rounded-lg mb-6">
+          <svg class="w-4 h-4 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+          </svg>
+          <code class="text-security-cyber text-sm font-mono"><%= path %></code>
+        </div>
+      <% } %>
+      
+      <p class="text-gray-400 mb-8 max-w-md mx-auto">
+        Извините, запрашиваемая страница не существует или была перемещена.
+      </p>
+      
+      <!-- Info Cards -->
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="security-card">
+          <div class="security-card-body text-center py-4">
+            <div class="text-3xl mb-2">🔍</div>
+            <h5 class="font-medium text-white text-sm mb-1">Проверьте URL</h5>
+            <p class="text-xs text-gray-500">Убедитесь в правильности адреса</p>
+          </div>
+        </div>
+        
+        <div class="security-card">
+          <div class="security-card-body text-center py-4">
+            <div class="text-3xl mb-2">🏠</div>
+            <h5 class="font-medium text-white text-sm mb-1">Вернитесь на главную</h5>
+            <p class="text-xs text-gray-500">Перейдите на основную страницу</p>
+          </div>
+        </div>
+        
+        <div class="security-card">
+          <div class="security-card-body text-center py-4">
+            <div class="text-3xl mb-2">💬</div>
+            <h5 class="font-medium text-white text-sm mb-1">Обратитесь в поддержку</h5>
+            <p class="text-xs text-gray-500">Если проблема не решена</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/" class="btn-primary px-6 py-3 inline-flex items-center gap-2">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+          </svg>
+          Вернуться на главную
+        </a>
+        
+        <a href="javascript:history.back()" class="btn-outline px-6 py-3 inline-flex items-center gap-2">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+          </svg>
+          Назад
+        </a>
+      </div>
+      
+      <!-- Security Tip -->
+      <div class="mt-12 p-6 bg-gradient-to-r from-security-shield/10 to-security-cyber/10 border border-security-shield/30 rounded-lg">
+        <div class="flex items-start gap-3">
+          <svg class="w-6 h-6 text-security-shield flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.488 9.647 8 11.318 4.512-1.671 8-6.093 8-11.318 0-.682-.057-1.35-.166-2.002A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+          </svg>
+          <div class="text-left">
+            <h5 class="font-medium text-security-shield mb-1">Совет по безопасности</h5>
+            <p class="text-sm text-gray-400">
+              Если вы перешли по подозрительной ссылке и попали на эту страницу, возможно, это была попытка фишинга. 
+              Сообщите об этом в отдел информационной безопасности.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Footer Info -->
+      <div class="mt-8 text-center">
+        <p class="text-gray-600 text-xs">
+          © 2025 АО "КНП" - Портал КиберГигиены
+          <span class="mx-2">|</span>
+          <span class="font-mono text-security-cyber">Cybersecurity Design System v1.0</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Custom 404 animation
+  </script>
+</body>
+</html>

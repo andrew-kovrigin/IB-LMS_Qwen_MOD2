@@ -1,0 +1,104 @@
+<%- include('../partials/header') %>
+
+<div class="min-h-screen flex items-center justify-center py-12 px-4">
+    <div class="max-w-2xl w-full">
+        <!-- Result Card -->
+        <div class="security-card <%= score >= 70 ? 'safe' : 'warning' %>">
+            <div class="security-card-body p-8">
+                <!-- Icon -->
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br <%= score >= 70 ? 'from-security-safe/20 to-security-shield/20 border-security-safe/50' : 'from-security-warning/20 to-security-danger/20 border-security-warning/50' %> border-2 mb-4 <%= score >= 70 ? 'shadow-security-safe' : 'shadow-security-warning' %>">
+                        <svg class="w-12 h-12 <%= score >= 70 ? 'text-security-safe' : 'text-security-warning' %>" fill="currentColor" viewBox="0 0 20 20">
+                            <% if (score >= 70) { %>
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            <% } else { %>
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            <% } %>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white mb-2">
+                        <%= score >= 70 ? '✅ Тест пройден!' : '⚠️ Требуется подготовка' %>
+                    </h2>
+                </div>
+
+                <!-- Score Display -->
+                <div class="text-center mb-6">
+                    <div class="inline-block px-8 py-4 <%= score >= 70 ? 'bg-security-safe/10 border-security-safe/30' : 'bg-security-warning/10 border-security-warning/30' %> border rounded-lg">
+                        <div class="text-5xl font-bold <%= score >= 70 ? 'text-security-safe' : 'text-security-warning' %> mb-2">
+                            <%- score %>%
+                        </div>
+                        <p class="text-gray-400 text-sm">
+                            Правильно отвечено: <span class="text-white font-medium"><%- Math.round(score * totalQuestions / 100) %></span> из <span class="text-white font-medium"><%- totalQuestions %></span> вопросов
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Message based on score -->
+                <% if (score >= 70) { %>
+                    <div class="bg-gradient-to-r from-security-safe/10 to-security-shield/10 border border-security-safe/30 rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-security-safe mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            Поздравляем!
+                        </h4>
+                        <p class="text-gray-300">
+                            Вы успешно прошли тест по курсу <strong class="text-white"><%- course.title %></strong>. 
+                            Ваши знания в области кибербезопасности подтверждены!
+                        </p>
+                    </div>
+                <% } else { %>
+                    <div class="bg-gradient-to-r from-security-warning/10 to-security-danger/10 border border-security-warning/30 rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-security-warning mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                            Не расстраивайтесь!
+                        </h4>
+                        <p class="text-gray-300 mb-3">
+                            Вы не прошли тест. Для успешного завершения необходимо набрать минимум 70%.
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-start gap-2">
+                                <span class="security-badge info flex-shrink-0 mt-0.5">💡</span>
+                                <span>Повторите материал курса и попробуйте снова</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="security-badge info flex-shrink-0 mt-0.5">📚</span>
+                                <span>Обратите внимание на ключевые концепции кибербезопасности</span>
+                            </li>
+                        </ul>
+                    </div>
+                <% } %>
+
+                <!-- Action Button -->
+                <div class="text-center">
+                    <% if (isGuest) { %>
+                        <a href="/student/guest/course?assignment_id=<%- assignment_id %>&course_id=<%- course.id %>&quizCompleted=true" class="btn-primary px-8 py-3 inline-flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Продолжить курс
+                        </a>
+                    <% } else { %>
+                        <a href="/student/course/<%- course.id %>" class="btn-primary px-8 py-3 inline-flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                            </svg>
+                            Вернуться к курсу
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educational Note -->
+        <div class="mt-6 text-center">
+            <p class="text-gray-500 text-sm">
+                💡 Тестирование помогает закрепить знания по кибербезопасности
+            </p>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

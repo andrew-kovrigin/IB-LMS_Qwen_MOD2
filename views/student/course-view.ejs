@@ -1,0 +1,363 @@
+<%- include('../partials/header') %>
+<% if (!isGuest) { %>
+    <nav aria-label="breadcrumb"><ol class="flex items-center gap-2 text-sm"><li><a href="/student" class="text-security-cyber hover:text-security-cyber/80 transition-colors">Курсы</a></li><li class="text-gray-500">/</li><li class="text-gray-400"><%= course.title %></li></ol></nav>
+<% } %>
+
+<!-- Maximum Attempts Reached Modal -->
+<div id="maxAttemptsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-cyber-dark rounded-lg max-w-md w-full mx-4 border border-cyber-slate/50">
+        <div class="flex justify-between items-center p-4 border-b border-cyber-slate/50 bg-security-danger/20">
+            <h5 class="text-white font-bold">Доступ к курсу ограничен</h5>
+            <button type="button" onclick="document.getElementById('maxAttemptsModal').classList.add('hidden')" class="text-gray-400 hover:text-white">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                </svg>
+            </button>
+        </div>
+        <div class="p-4">
+            <div class="text-center mb-3">
+                <svg class="w-16 h-16 mx-auto text-security-danger" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.488 9.647 8 11.318 4.512-1.671 8-6.093 8-11.318 0-.682-.057-1.35-.166-2.002A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 01-1 1H9a1 1 0 01-1-1V5a1 1 0 011-1h1a1 1 0 011 1v2z" clip-rule="evenodd"/>
+                </svg>
+            </div>
+            <h4 class="text-center text-security-danger font-bold">Доступ к курсу заблокирован</h4>
+            <p class="text-center text-gray-300 mt-2">Вы использовали все <%= course.max_attempts %> попыток для прохождения этого курса.</p>
+            <div class="bg-cyber-gray/50 border border-security-info/30 rounded p-3 mt-3">
+                <p class="text-sm text-gray-300">
+                    <svg class="w-4 h-4 inline mr-1 text-security-info" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                    </svg>
+                    Обратитесь к администратору для получения дополнительных попыток или другой информации.
+                </p>
+            </div>
+        </div>
+        <div class="flex justify-end p-4 border-t border-cyber-slate/50">
+            <a href="/student" class="px-4 py-2 bg-security-cyber text-white rounded hover:bg-security-cyber/80 transition-colors">Вернуться к курсам</a>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h1><%= course.title %></h1>
+        <p class="lead"><%= course.description %></p>
+        <hr>
+        <div id="course-content">
+            <% if (course.contentParsed && course.contentParsed.length > 0) { %>
+                <% course.contentParsed.forEach((page, index) => { %>
+                    <div class="mb-4 p-3 border rounded">
+                        <h3><%= index + 1 %>. <%= page.title %></h3>
+                        <div><%- page.content || page.text %></div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p>Контент курса пуст.</p>
+            <% } %>
+        </div>
+    <div id="course-footer-controls" class="card-footer text-end">
+        <!-- Footer controls are rendered by JavaScript -->
+    </div>
+</div>
+
+<script>
+    // Show the maximum attempts modal if the flag is set
+    document.addEventListener('DOMContentLoaded', function() {
+        <% if (typeof maxAttemptsReached !== 'undefined' && maxAttemptsReached) { %>
+            // Show the max attempts modal
+            document.getElementById('maxAttemptsModal').classList.remove('hidden');
+        <% } %>
+    });
+</script>
+
+<!-- Completion Notification Modal -->
+<div id="completionModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-cyber-dark rounded-lg max-w-md w-full mx-4 border border-cyber-slate/50">
+        <div class="flex justify-between items-center p-4 border-b border-cyber-slate/50">
+            <h5 class="text-white font-bold">Курс завершён!</h5>
+            <button type="button" onclick="document.getElementById('completionModal').classList.add('hidden')" class="text-gray-400 hover:text-white">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                </svg>
+            </button>
+        </div>
+        <div class="p-4">
+            <p class="text-gray-300">Поздравляем! Вы успешно завершили курс <strong class="text-white"><%= course.title %></strong>.</p>
+            <% if (hasQuiz && (assignmentScore !== null || quizScore !== null)) { %>
+                <% const displayScore = quizScore !== null ? quizScore : assignmentScore; %>
+                <p class="mt-2 text-gray-300">Ваш результат по тесту: <strong class="text-white"><%= displayScore %>%</strong>.</p>
+            <% } %>
+            <p class="text-gray-400 mt-3">Теперь вы можете закрыть эту страницу.</p>
+        </div>
+        <div class="flex justify-end p-4 border-t border-cyber-slate/50">
+            <button type="button" onclick="document.getElementById('completionModal').classList.add('hidden')" class="px-4 py-2 bg-security-cyber text-white rounded hover:bg-security-cyber/80 transition-colors">Понятно</button>
+        </div>
+    </div>
+</div>
+
+<!-- Multi-page navigation -->
+<% if (course.contentParsed && course.contentParsed.length > 1) { %>
+<div class="mt-3">
+    <nav aria-label="Навигация по курсу">
+        <ul class="pagination justify-content-center">
+            <% course.contentParsed.forEach((page, index) => { %>
+                <li class="page-item <%= index === 0 ? 'active' : '' %>">
+                    <a class="page-link" href="#" onclick="showPage(<%= index %>, event)"><%= index + 1 %></a>
+                </li>
+            <% }) %>
+        </ul>
+    </nav>
+</div>
+
+<script>
+    // --- STATE ---
+    let currentPageIndex = 0;
+    const courseId = '<%= course.id %>';
+    const totalPages = <%= course.contentParsed ? course.contentParsed.length : 0 %>;
+    const completedPages = <%= JSON.stringify(completedPages || []) %>;
+    const isGuestUser = <%= isGuest ? 'true' : 'false' %>;
+    
+    // Quiz related state
+    const hasQuiz = <%= hasQuiz ? 'true' : 'false' %>;
+    const quizCompleted = <%= (typeof quizCompleted !== 'undefined' && quizCompleted) ? 'true' : 'false' %>;
+    const quizScore = <%= (typeof quizScore !== 'undefined' && quizScore !== null) ? quizScore : 'null' %>;
+
+    // Guest specific state
+    const assignmentGuestToken = '<%= isGuest && assignment ? assignment.guest_token : "" %>';
+    const assignmentId = <%= assignment ? assignment.id : 'null' %>;
+
+    // Registered user specific state
+    const assignmentStatus = '<%= !isGuest && assignment ? assignment.status : "" %>';
+    const assignmentScore = <%= (typeof assignmentScore !== 'undefined' && assignmentScore !== null) ? assignmentScore : 'null' %>;
+    const csrfToken = '<%= typeof csrfToken !== "undefined" ? csrfToken : "" %>';
+    const maxAttempts = <%= course.max_attempts %>;
+
+    // Individual course status
+    let courseStatus = '<%= typeof isCourseCompleted !== "undefined" && isCourseCompleted ? "completed" : "in_progress" %>';
+
+    // --- RENDERING ---
+
+    function renderFooter() {
+        const footer = document.getElementById('course-footer-controls');
+        let html = '';
+
+        if (isGuestUser) {
+            // --- Guest User Footer ---
+            if (quizCompleted) {
+                html = renderGuestQuizCompletedFooter();
+            } else if (currentPageIndex === totalPages - 1) {
+                html = renderTakeQuizOrCompleteFooter();
+            } else {
+                html = `<a href="#" class="btn btn-primary" onclick="showNextPage(event)">Далее</a>`;
+            }
+        } else {
+            // --- Registered User Footer ---
+            if (courseStatus === 'completed') {
+                html = renderCompletedCourseFooterForRegisteredUser();
+            } else if (currentPageIndex === totalPages - 1) {
+                html = renderTakeQuizOrCompleteFooter();
+            } else {
+                html = `<a href="#" class="btn btn-primary" onclick="showNextPage(event)">Далее</a>`;
+            }
+        }
+        footer.innerHTML = html;
+    }
+
+    function renderGuestQuizCompletedFooter() {
+        let scoreHtml = '';
+        if (quizScore !== null) {
+            if (quizScore >= 70) {
+                scoreHtml = `<span class="text-success fw-bold">Тест пройден. Ваш результат: ${quizScore}%</span>`;
+            } else {
+                scoreHtml = `<span class="text-danger fw-bold">Тест не пройден. Ваш результат: ${quizScore}%</span>`;
+            }
+        } else {
+            scoreHtml = `<span class="text-info fw-bold">Тест завершен.</span>`;
+        }
+
+        const nextButton = totalPages > 1 ? `<a href="#" class="btn btn-primary" onclick="showNextPage(event)">Далее</a>` : '';
+
+        return `<div class="d-flex justify-content-between align-items-center w-100">${scoreHtml}${nextButton}</div>`;
+    }
+
+    function renderTakeQuizOrCompleteFooter() {
+        if (hasQuiz) {
+            const quizUrl = isGuestUser ? `/student/guest/quiz?token=${assignmentGuestToken}&course_id=${courseId}` : `/student/course/${courseId}/quiz`;
+            return `<a href="${quizUrl}" class="btn btn-warning">Пройти тест</a>`;
+        } else {
+            if (isGuestUser) {
+                return `<button type="button" class="btn btn-success" disabled>Курс завершён!</button>`;
+            } else {
+                return `
+                    <form action="/student/course/${courseId}/complete" method="POST">
+                        <input type="hidden" name="_csrf" value="${csrfToken}">
+                        <input type="hidden" name="assignmentId" value="${assignmentId}">
+                        <button type="submit" class="btn btn-success">Отметить как пройденный</button>
+                    </form>
+                `;
+            }
+        }
+    }
+
+    function renderCompletedCourseFooterForRegisteredUser() {
+        if (hasQuiz) {
+            let quizResultHtml = '';
+            if (assignmentScore !== null && assignmentScore >= 70) {
+                quizResultHtml = `<span class="text-success fw-bold m-0">Тест пройден. Ваш результат: ${assignmentScore}%. Курс завершён!</span>`;
+            } else if (assignmentScore !== null) {
+                quizResultHtml = `<span class="text-danger fw-bold m-0">Тест не пройден. Ваш результат: ${assignmentScore}%.</span>`;
+            } else {
+                // If quiz exists, but no score yet (shouldn't happen if assignment status is completed)
+                quizResultHtml = `<span class="text-info fw-bold m-0">Тест завершен.</span>`;
+            }
+
+            // Check how many attempts have been used
+            fetch(`/student/api/course/${courseId}/assignment/${assignmentId}/attempts`)
+                .then(response => response.json())
+                .then(data => {
+                    const attemptsUsed = data.attempts_used || 0;
+                    const attemptsInfo = document.getElementById('attempts-info');
+                    if (attemptsInfo) {
+                        attemptsInfo.innerHTML = `Попыток использовано: ${attemptsUsed} из ${maxAttempts}`;
+                    }
+                })
+                .catch(error => console.error('Error fetching attempts info:', error));
+
+            // If quiz not passed, offer to retake, otherwise just show completion.
+            if (assignmentScore !== null && assignmentScore < 70) {
+                // Check if user has attempts left
+                if (attemptsUsed < maxAttempts) {
+                    const quizUrl = `/student/course/${courseId}/quiz`;
+                    quizResultHtml += ` <a href="${quizUrl}" class="btn btn-warning btn-sm ms-2">Пройти тест заново</a>`;
+                } else {
+                    quizResultHtml += ` <span class="text-danger ms-2">Достигнуто максимальное количество попыток (${maxAttempts})</span>`;
+                }
+            }
+
+            return `<div class="d-flex flex-column w-100">
+                        <div class="d-flex justify-content-between align-items-center">${quizResultHtml}</div>
+                        <div id="attempts-info" class="text-muted small mt-1">Загрузка информации о попытках...</div>
+                    </div>`;
+
+        } else {
+            // No quiz, just course completion
+            return `<p class="text-success fw-bold m-0">Курс пройден!</p>`;
+        }
+    }
+
+
+    // --- PAGE NAVIGATION & ACTIONS ---
+
+    function showPage(index) {
+        // Hide all pages
+        const pages = document.querySelectorAll('#course-content > div');
+        pages.forEach(page => page.style.display = 'none');
+
+        // Show selected page
+        if (pages[index]) {
+            pages[index].style.display = 'block';
+            currentPageIndex = index;
+
+            // Mark page as completed
+            if (!completedPages.includes(index)) {
+                if(isGuestUser) markPageAsCompleted(index, assignmentId);
+                else markPageAsCompleted(index, null);
+            }
+
+            // Update active state in pagination
+            const pageLinks = document.querySelectorAll('.pagination .page-item');
+            pageLinks.forEach((link, i) => {
+                link.classList.toggle('active', i === index);
+            });
+        }
+        renderFooter();
+    }
+
+    function showNextPage(event) {
+        if(event) event.preventDefault();
+        if (currentPageIndex < totalPages - 1) {
+            showPage(currentPageIndex + 1);
+        } else {
+            // This case should be handled by renderFooter showing the final button
+        }
+    }
+
+    function markPageAsCompleted(pageIndex, guestAssignmentId) {
+        console.log('--- CLIENT-SIDE MARK PAGE AS COMPLETED ---');
+        console.log(`Marking page ${pageIndex} for course ${courseId}. Guest: ${isGuestUser}. AssignmentId (guest): ${guestAssignmentId}`);
+
+        let endpoint;
+        let body = {};
+        let headers = { 'Content-Type': 'application/json' };
+
+        if (isGuestUser) {
+            endpoint = `/student/guest/course/${courseId}/page/${pageIndex}/complete`;
+            body.assignment_id = guestAssignmentId;
+            body._csrf = csrfToken; // Add CSRF token for guest requests
+        } else {
+            endpoint = `/student/course/${courseId}/page/${pageIndex}/complete`;
+            headers['X-CSRF-Token'] = csrfToken;
+        }
+
+        console.log('Fetch request details:', { method: 'POST', endpoint, headers, body: JSON.stringify(body) });
+
+        fetch(endpoint, {
+            method: 'POST',
+            headers: headers,
+            body: JSON.stringify(body)
+        })
+        .then(response => {
+            console.log('Fetch response:', response);
+            if (!response.ok) {
+                console.error('Fetch response not OK:', response.statusText);
+                throw new Error('Network response was not ok.');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Fetch success data:', data);
+            if (data.success && !completedPages.includes(pageIndex)) {
+                completedPages.push(pageIndex);
+                console.log(`Page ${pageIndex} added to completedPages.`);
+            }
+        })
+        .catch(error => console.error('Error marking page as completed (client-side):', error));
+    }
+
+
+    // --- INITIALIZATION ---
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const pages = document.querySelectorAll('#course-content > div');
+        if (pages.length > 1) {
+            let startIndex = 0;
+            // Logic to start from first uncompleted page can be added here if needed for registered users.
+            showPage(startIndex);
+        } else {
+            // For single-page courses, just render the initial footer.
+            renderFooter();
+        }
+        
+        // Show completion modal if course is already completed or quiz was just completed
+        if (assignmentStatus === 'completed' || (typeof quizCompleted !== 'undefined' && quizCompleted)) {
+            showModal('completionModal');
+        }
+    });
+</script>
+<% } else if (course.contentParsed && course.contentParsed.length == 1) { %>
+    <!-- For single page courses -->
+    <script>
+        // If there's a quiz and user is guest, and they've completed the quiz, show "Далее" button
+        <% if (isGuest && quiz) { %>
+            // Quiz completion state would be managed by backend
+        <% } %>
+
+        // Show completion modal if course is already completed or quiz was just completed
+        <% if (!isGuest && ((typeof isCourseCompleted !== 'undefined' && isCourseCompleted) || (typeof quizCompleted !== 'undefined' && quizCompleted))) { %>
+            document.addEventListener('DOMContentLoaded', function() {
+                showModal('completionModal');
+            });
+        <% } %>
+    </script>
+<% } %>
+
+<%- include('../partials/footer') %>

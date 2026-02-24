@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация по ссылке | АО "КНП" КиберГигиена</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <link href="/css/tailwind.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body class="bg-cyber-black min-h-screen flex flex-col">
+
+    <%- include('../partials/header') %>
+
+    <!-- Auth Link Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-12">
+        <div class="flex justify-center">
+            <div class="w-full md:w-5/12">
+                <div class="security-card info">
+                    <div class="security-card-body p-6">
+                        <!-- Icon & Title -->
+                        <div class="text-center mb-6">
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-security-info/20 to-security-shield/20 border border-security-info/30 mb-4 shadow-cyber">
+                                <svg class="w-8 h-8 text-security-info" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.02 3.02 0 000-.74l4.94-2.47C13.456 7.16 14.209 7 15 7z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Авторизация по ссылке</h3>
+                            <p class="text-gray-400 text-sm">Введите токен или используйте полученную ссылку</p>
+                        </div>
+
+                        <!-- Error Alert -->
+                        <% if (error) { %>
+                            <div class="phishing-alert warning mb-4">
+                                <div class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-security-warning flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <div>
+                                        <h4 class="font-medium text-security-warning text-sm">Ошибка авторизации</h4>
+                                        <p class="text-gray-300 text-sm mt-1"><%= error %></p>
+                                    </div>
+                                </div>
+                            </div>
+                        <% } %>
+
+                        <!-- Token Form -->
+                        <div class="mb-6">
+                            <p class="text-center text-gray-400 text-sm mb-4">
+                                Введите ваш токен авторизации или нажмите на ссылку из письма
+                            </p>
+                            <form action="/auth/link" method="POST" class="space-y-4">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <div>
+                                    <label for="token" class="block text-sm font-medium text-gray-300 mb-2">
+                                        🔑 Токен авторизации
+                                    </label>
+                                    <div class="flex gap-2">
+                                        <input 
+                                            type="text" 
+                                            class="input-cyber flex-1" 
+                                            id="token" 
+                                            name="token" 
+                                            required 
+                                            placeholder="Введите токен"
+                                            autocomplete="off"
+                                        >
+                                        <button type="submit" class="btn-primary px-6 whitespace-nowrap">
+                                            Авторизоваться
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="relative mb-6">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-cyber-slate/50"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                <span class="px-4 bg-cyber-dark text-gray-500">ИЛИ</span>
+                            </div>
+                        </div>
+
+                        <!-- Info Box -->
+                        <div class="bg-cyber-gray/50 border border-cyber-slate/50 rounded-lg p-4 mb-6">
+                            <h5 class="text-security-info font-medium text-sm mb-2 flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                </svg>
+                                Как это работает
+                            </h5>
+                            <p class="text-gray-400 text-sm mb-2">
+                                Если вы получили письмо с авторизационной ссылкой, просто нажмите на неё.
+                            </p>
+                            <div class="bg-cyber-dark border border-cyber-slate/50 rounded p-3 mt-3">
+                                <p class="text-gray-500 text-xs font-mono break-all">
+                                    https://yourdomain.com/auth/link/your-token-here
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Back Button -->
+                        <div class="text-center">
+                            <a href="/login" class="btn-outline px-6 py-2 inline-flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M9.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L7.414 9H15a1 1 0 110 2H7.414l2.293 2.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+                                </svg>
+                                Вернуться ко входу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

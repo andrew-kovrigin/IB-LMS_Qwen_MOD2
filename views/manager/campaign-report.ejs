@@ -1,0 +1,138 @@
+<%- include('../partials/header') %>
+
+<!-- Page Header -->
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <svg class="w-8 h-8 text-security-cyber" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/>
+                <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/>
+            </svg>
+            Отчет по кампании: <%= campaign.name %>
+        </h2>
+        <p class="text-gray-400 text-sm mt-1">Детальная статистика фишинговой кампании</p>
+    </div>
+    <span class="security-badge <%= campaign.status==='sent'?'safe':(campaign.status==='scheduled'?'warning':'info') %>">
+        <%= campaign.status %>
+    </span>
+</div>
+
+<!-- Metrics Cards -->
+<div class="grid grid-cols-3 gap-4 mb-6">
+    <div>
+        <div class="security-card border-security-info/30">
+            <div class="security-card-body">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-gray-400 text-sm">Отправлено писем</span>
+                    <svg class="w-6 h-6 text-security-info" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                    </svg>
+                </div>
+                <div class="metric-value text-security-info"><%= stats.total %></div>
+                <div class="text-xs text-gray-500 mt-1">Всего отправлено</div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card border-security-warning/30">
+            <div class="security-card-body">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-gray-400 text-sm">Перешли по ссылке</span>
+                    <svg class="w-6 h-6 text-security-warning" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <div class="metric-value text-security-warning">
+                    <%= stats.clicked %>
+                    <span class="text-sm text-gray-500 ml-1">(<%= stats.clicked_percent %>%)</span>
+                </div>
+                <div class="text-xs text-gray-500 mt-1">Кликнули по ссылке</div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card border-security-danger/30">
+            <div class="security-card-body">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-gray-400 text-sm">Ввели данные</span>
+                    <svg class="w-6 h-6 text-security-danger" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.488 9.647 8 11.318 4.512-1.671 8-6.093 8-11.318 0-.682-.057-1.35-.166-2.002A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 01-1 1H9a1 1 0 01-1-1V5a1 1 0 011-1h1a1 1 0 011 1v2z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <div class="metric-value text-security-danger">
+                    <%= stats.submitted %>
+                    <span class="text-sm text-gray-500 ml-1">(<%= stats.submitted_percent %>%)</span>
+                </div>
+                <div class="text-xs text-gray-500 mt-1">Ввели конфиденциальные данные</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Table -->
+<div class="security-card mt-4">
+    <div class="security-card-header">
+        <h4 class="font-bold text-lg flex items-center gap-2">
+            <svg class="w-5 h-5 text-security-cyber" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+            </svg>
+            Детализация по пользователям
+        </h4>
+    </div>
+    <div class="security-card-body">
+        <% if (logs.length === 0) { %>
+            <p class="text-gray-500 text-sm">Нет данных для отображения</p>
+        <% } else { %>
+            <div class="overflow-x-auto">
+                <table class="table-cyber">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Кликнул</th>
+                            <th>Ввел данные</th>
+                            <th>Время клика</th>
+                            <th>Время ввода</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% logs.forEach(log => { %>
+                        <tr>
+                            <td class="font-medium text-white"><%= log.email %></td>
+                            <td>
+                                <span class="security-badge <%= log.clicked_link ? 'safe' : 'info' %>">
+                                    <%= log.clicked_link ? '✓ Да' : '✗ Нет' %>
+                                </span>
+                            </td>
+                            <td>
+                                <span class="security-badge <%= log.submitted_data ? 'danger' : 'info' %>">
+                                    <%= log.submitted_data ? '⚠ Да' : '✗ Нет' %>
+                                </span>
+                            </td>
+                            <td class="text-sm text-gray-400 font-mono">
+                                <%= log.clicked_at ? new Date(log.clicked_at).toLocaleString('ru-RU') : '-' %>
+                            </td>
+                            <td class="text-sm text-gray-400 font-mono">
+                                <%= log.submitted_at ? new Date(log.submitted_at).toLocaleString('ru-RU') : '-' %>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<div class="mt-6">
+    <a href="/manager" class="btn-cyber btn-cyber-secondary">
+        <svg class="w-4 h-4 inline mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+        </svg>
+        Назад к панели
+    </a>
+</div>
+
+<%- include('../partials/footer') %>

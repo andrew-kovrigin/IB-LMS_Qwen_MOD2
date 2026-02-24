@@ -1,0 +1,561 @@
+/* ==========================================================================
+   IB-LMS Cybersecurity Design System
+   Дизайн-система для портала кибергигиены АО "КНП"
+   ========================================================================== */
+
+/* Tailwind CSS директивы */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Базовые стили (совместимость с Bootstrap)
+   ========================================================================== */
+body {
+  @apply bg-cyber-black text-gray-100;
+  background-image: 
+    linear-gradient(rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.95)),
+    url('/img/cyber-grid.png');
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* ==========================================================================
+   Security Status Components
+   Компоненты для отображения статусов безопасности
+   ========================================================================== */
+
+/* Status Badge - Бейдж статуса */
+.security-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  @apply transition-all duration-200;
+}
+
+.security-badge.safe {
+  @apply bg-security-safe/10 text-security-safe border border-security-safe/20;
+  @apply shadow-security-safe;
+}
+
+.security-badge.warning {
+  @apply bg-security-warning/10 text-security-warning border border-security-warning/20;
+  @apply shadow-security-warning;
+}
+
+.security-badge.danger {
+  @apply bg-security-danger/10 text-security-danger border border-security-danger/20;
+  @apply shadow-security-danger;
+}
+
+.security-badge.info {
+  @apply bg-security-info/10 text-security-info border border-security-info/20;
+}
+
+/* Status Indicator - Индикатор с анимацией */
+.status-indicator {
+  @apply relative flex items-center justify-center;
+  @apply w-3 h-3 rounded-full;
+}
+
+.status-indicator::before {
+  content: '';
+  @apply absolute inset-0 rounded-full;
+  @apply animate-ping opacity-75;
+}
+
+.status-indicator.safe {
+  @apply bg-security-safe;
+}
+.status-indicator.safe::before {
+  @apply bg-security-safe;
+}
+
+.status-indicator.warning {
+  @apply bg-security-warning;
+}
+.status-indicator.warning::before {
+  @apply bg-security-warning;
+}
+
+.status-indicator.danger {
+  @apply bg-security-danger;
+}
+.status-indicator.danger::before {
+  @apply bg-security-danger;
+}
+
+/* ==========================================================================
+   Security Cards
+   Карточки с темой безопасности
+   ========================================================================== */
+
+.security-card {
+  @apply bg-cyber-dark border border-cyber-slate/50 rounded-lg;
+  @apply shadow-lg hover:shadow-cyber-md;
+  @apply transition-all duration-300;
+}
+
+.security-card:hover {
+  @apply border-cyber-slate/70;
+}
+
+.security-card-header {
+  @apply px-4 py-3 border-b border-cyber-slate/50;
+  @apply bg-gradient-to-r from-cyber-gray to-cyber-dark;
+}
+
+.security-card-body {
+  @apply p-4;
+}
+
+/* Card с статусом безопасности */
+.security-card.safe {
+  @apply border-l-4 border-l-security-safe;
+}
+
+.security-card.warning {
+  @apply border-l-4 border-l-security-warning;
+}
+
+.security-card.danger {
+  @apply border-l-4 border-l-security-danger;
+}
+
+/* ==========================================================================
+   Phishing Alert Components
+   Компоненты для фишинговых уведомлений
+   ========================================================================== */
+
+.phishing-alert {
+  @apply relative overflow-hidden rounded-lg p-4;
+  @apply bg-gradient-to-r from-security-danger/10 to-security-danger/5;
+  @apply border border-security-danger/30;
+  @apply shadow-security-danger;
+  @apply animate-alert;
+}
+
+.phishing-alert::before {
+  content: '';
+  @apply absolute top-0 left-0 w-full h-1;
+  @apply bg-gradient-to-r from-transparent via-security-danger to-transparent;
+  @apply animate-scan;
+}
+
+.phishing-alert.warning {
+  @apply from-security-warning/10 to-security-warning/5;
+  @apply border-security-warning/30;
+  @apply shadow-security-warning;
+}
+
+.phishing-alert.safe {
+  @apply from-security-safe/10 to-security-safe/5;
+  @apply border-security-safe/30;
+  @apply shadow-security-safe;
+}
+
+/* ==========================================================================
+   Security Metrics
+   Компоненты для метрик безопасности
+   ========================================================================== */
+
+.metric-card {
+  @apply bg-gradient-to-br from-cyber-dark to-cyber-gray;
+  @apply border border-cyber-slate/50 rounded-xl;
+  @apply p-6;
+  @apply hover:border-security-cyber/50 hover:shadow-cyber;
+  @apply transition-all duration-300;
+}
+
+.metric-value {
+  @apply text-3xl font-bold font-mono;
+  @apply bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-security-cyber to-security-shield;
+}
+
+.metric-label {
+  @apply text-sm text-gray-400 mt-1;
+}
+
+.metric-trend {
+  @apply inline-flex items-center text-xs font-medium mt-2;
+}
+
+.metric-trend.up {
+  @apply text-security-safe;
+}
+
+.metric-trend.down {
+  @apply text-security-danger;
+}
+
+/* ==========================================================================
+   Navigation Components
+   Навигационные компоненты
+   ========================================================================== */
+
+.navbar-cyber {
+  @apply bg-cyber-dark/95 backdrop-blur-sm;
+  @apply border-b border-cyber-slate/50;
+  @apply shadow-lg;
+}
+
+.nav-link-cyber {
+  @apply text-gray-300 hover:text-security-cyber;
+  @apply transition-colors duration-200;
+  @apply relative;
+}
+
+.nav-link-cyber::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-0 h-0.5;
+  @apply bg-security-cyber;
+  @apply transition-all duration-200;
+}
+
+.nav-link-cyber:hover::after {
+  @apply w-full;
+}
+
+/* ==========================================================================
+   Button Variants
+   Варианты кнопок для security UI
+   ========================================================================== */
+
+.btn-cyber {
+  @apply px-4 py-2 rounded-lg font-medium;
+  @apply transition-all duration-200;
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-cyber-black;
+}
+
+.btn-primary {
+  @apply btn-cyber;
+  @apply bg-gradient-to-r from-security-shield to-security-cyber;
+  @apply text-white;
+  @apply hover:from-security-shield/90 hover:to-security-cyber/90;
+  @apply focus:ring-security-cyber;
+  @apply shadow-cyber hover:shadow-cyber-md;
+}
+
+.btn-success {
+  @apply btn-cyber;
+  @apply bg-gradient-to-r from-security-safe/80 to-security-safe;
+  @apply text-white;
+  @apply hover:from-security-safe/70 hover:to-security-safe/90;
+  @apply focus:ring-security-safe;
+  @apply shadow-security-safe hover:shadow-security-safe;
+}
+
+.btn-warning {
+  @apply btn-cyber;
+  @apply bg-gradient-to-r from-security-warning/80 to-security-warning;
+  @apply text-white;
+  @apply hover:from-security-warning/70 hover:to-security-warning/90;
+  @apply focus:ring-security-warning;
+}
+
+.btn-danger {
+  @apply btn-cyber;
+  @apply bg-gradient-to-r from-security-danger/80 to-security-danger;
+  @apply text-white;
+  @apply hover:from-security-danger/70 hover:to-security-danger/90;
+  @apply focus:ring-security-danger;
+  @apply shadow-security-danger hover:shadow-security-danger;
+}
+
+.btn-outline {
+  @apply btn-cyber;
+  @apply border border-cyber-slate text-gray-300;
+  @apply hover:border-security-cyber hover:text-security-cyber;
+  @apply focus:ring-cyber-slate;
+}
+
+/* Button color variants */
+.btn-cyber-primary {
+  @apply bg-gradient-to-r from-security-info to-security-shield;
+  @apply text-white;
+  @apply hover:from-security-info/90 hover:to-security-shield/90;
+  @apply focus:ring-security-info;
+  @apply shadow-cyber hover:shadow-cyber-md;
+}
+
+.btn-cyber-success {
+  @apply bg-gradient-to-r from-security-safe/80 to-security-safe;
+  @apply text-white;
+  @apply hover:from-security-safe/70 hover:to-security-safe/90;
+  @apply focus:ring-security-safe;
+  @apply shadow-security-safe hover:shadow-security-safe;
+}
+
+.btn-cyber-danger {
+  @apply bg-gradient-to-r from-security-danger/80 to-security-danger;
+  @apply text-white;
+  @apply hover:from-security-danger/70 hover:to-security-danger/90;
+  @apply focus:ring-security-danger;
+  @apply shadow-security-danger hover:shadow-security-danger;
+}
+
+.btn-cyber-warning {
+  @apply bg-gradient-to-r from-security-warning/80 to-security-warning;
+  @apply text-white;
+  @apply hover:from-security-warning/70 hover:to-security-warning/90;
+  @apply focus:ring-security-warning;
+}
+
+.btn-cyber-info {
+  @apply bg-gradient-to-r from-security-info/80 to-security-info;
+  @apply text-white;
+  @apply hover:from-security-info/70 hover:to-security-info/90;
+  @apply focus:ring-security-info;
+}
+
+.btn-cyber-secondary {
+  @apply bg-gradient-to-r from-cyber-slate to-cyber-gray;
+  @apply text-white;
+  @apply hover:from-cyber-slate/90 hover:to-cyber-gray/90;
+  @apply focus:ring-cyber-slate;
+}
+
+/* Bootstrap integration - outline cyber button */
+.btn-outline-cyber {
+  @apply border border-cyber-slate/50 text-gray-300;
+  @apply hover:border-security-cyber hover:text-security-cyber;
+  @apply hover:bg-cyber-gray/50;
+  @apply transition-all duration-200;
+}
+
+/* Button sizes */
+.btn-cyber.btn-sm {
+  @apply px-2.5 py-1.5 text-xs;
+}
+
+.btn-cyber.btn-xs {
+  @apply px-1.5 py-1 text-[10px];
+}
+
+/* ==========================================================================
+   Form Elements
+   Элементы форм в стиле кибербезопасности
+   ========================================================================== */
+
+.input-cyber {
+  @apply w-full px-4 py-2.5 rounded-lg;
+  @apply bg-cyber-gray border border-cyber-slate/50;
+  @apply text-gray-100 placeholder-gray-500;
+  @apply focus:border-security-cyber focus:ring-1 focus:ring-security-cyber;
+  @apply transition-all duration-200;
+}
+
+.input-cyber:focus {
+  @apply bg-cyber-dark;
+  @apply shadow-cyber-sm;
+}
+
+.input-cyber.error {
+  @apply border-security-danger focus:border-security-danger focus:ring-security-danger;
+  @apply shadow-security-danger;
+}
+
+.input-cyber.success {
+  @apply border-security-safe focus:border-security-safe focus:ring-security-safe;
+  @apply shadow-security-safe;
+}
+
+/* ==========================================================================
+   Table Styles
+   Стили таблиц для данных безопасности
+   ========================================================================== */
+
+.table-cyber {
+  @apply w-full;
+}
+
+.table-cyber thead {
+  @apply bg-cyber-gray border-b border-cyber-slate/50;
+}
+
+.table-cyber th {
+  @apply px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider;
+}
+
+.table-cyber tbody tr {
+  @apply border-b border-cyber-slate/30;
+  @apply hover:bg-cyber-gray/50 transition-colors duration-150;
+}
+
+.table-cyber td {
+  @apply px-4 py-3 text-sm text-gray-300;
+}
+
+/* ==========================================================================
+   Progress Bars
+   Прогресс бары для статусов выполнения
+   ========================================================================== */
+
+.progress-cyber {
+  @apply w-full bg-cyber-gray rounded-full h-2.5;
+  @apply overflow-hidden;
+}
+
+.progress-bar {
+  @apply h-full rounded-full transition-all duration-500;
+  @apply bg-gradient-to-r from-security-shield to-security-cyber;
+  @apply shadow-cyber;
+}
+
+.progress-bar.safe {
+  @apply from-security-safe to-security-safe/80;
+  @apply shadow-security-safe;
+}
+
+.progress-bar.warning {
+  @apply from-security-warning to-security-warning/80;
+  @apply shadow-security-warning;
+}
+
+.progress-bar.danger {
+  @apply from-security-danger to-security-danger/80;
+  @apply shadow-security-danger;
+}
+
+/* ==========================================================================
+   Tooltip Styles
+   Стили для подсказок
+   ========================================================================== */
+
+.tooltip-cyber {
+  @apply relative inline-block;
+}
+
+.tooltip-cyber .tooltip-text {
+  @apply invisible absolute z-50;
+  @apply bg-cyber-dark border border-cyber-slate;
+  @apply text-gray-300 text-xs rounded-lg py-2 px-3;
+  @apply opacity-0 transition-opacity duration-200;
+  @apply whitespace-nowrap;
+  @apply shadow-xl;
+}
+
+.tooltip-cyber:hover .tooltip-text {
+  @apply visible opacity-100;
+}
+
+/* ==========================================================================
+   Shield Icon Animation
+   Анимация для иконки щита
+   ========================================================================== */
+
+.shield-icon {
+  @apply inline-block;
+  @apply text-security-shield;
+  @apply transition-transform duration-300;
+}
+
+.shield-icon:hover {
+  @apply scale-110;
+}
+
+.shield-icon.pulse {
+  @apply animate-pulse-slow;
+}
+
+/* ==========================================================================
+   Scan Line Effect
+   Эффект сканирования для security UI
+   ========================================================================== */
+
+.scan-line {
+  @apply absolute w-full h-0.5;
+  @apply bg-gradient-to-r from-transparent via-security-cyber to-transparent;
+  @apply opacity-50;
+  @apply animate-scan;
+}
+
+/* ==========================================================================
+   Modal Styles
+   Стили для модальных окон
+   ========================================================================== */
+
+.modal-cyber {
+  @apply fixed inset-0 z-50 overflow-y-auto;
+}
+
+.modal-backdrop {
+  @apply fixed inset-0 bg-cyber-black/80 backdrop-blur-sm;
+  @apply transition-opacity duration-300;
+}
+
+.modal-content-cyber {
+  @apply relative bg-cyber-dark border border-cyber-slate/50 rounded-xl;
+  @apply shadow-2xl;
+  @apply max-w-lg mx-auto mt-20 p-6;
+}
+
+/* ==========================================================================
+   Utility Classes
+   Утилитарные классы
+   ========================================================================== */
+
+/* Width utilities */
+.w-full {
+  width: 100%;
+}
+
+/* Text gradient */
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-security-cyber to-security-shield;
+}
+
+/* Border glow */
+.border-glow {
+  @apply relative;
+}
+
+.border-glow::before {
+  content: '';
+  @apply absolute -inset-0.5;
+  @apply bg-gradient-to-r from-security-cyber to-security-shield;
+  @apply rounded-lg blur opacity-30;
+  @apply transition-opacity duration-300;
+}
+
+.border-glow:hover::before {
+  @apply opacity-50;
+}
+
+/* Glass effect */
+.glass-cyber {
+  @apply bg-cyber-dark/60 backdrop-blur-md;
+  @apply border border-white/10;
+}
+
+/* ==========================================================================
+   Responsive Utilities
+   Адаптивные утилиты
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .security-card {
+    @apply p-3;
+  }
+  
+  .metric-value {
+    @apply text-2xl;
+  }
+}
+
+/* ==========================================================================
+   Print Styles
+   Стили для печати
+   ========================================================================== */
+
+@media print {
+  .security-card,
+  .metric-card,
+  .navbar-cyber {
+    @apply shadow-none border-gray-300;
+  }
+  
+  .text-gradient {
+    @apply text-gray-900;
+  }
+}

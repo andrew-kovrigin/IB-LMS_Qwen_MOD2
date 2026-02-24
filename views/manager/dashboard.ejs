@@ -1,0 +1,419 @@
+<%- include('../partials/header') %>
+
+<!-- Dashboard Content -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+        <div>
+            <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                <svg class="w-8 h-8 text-security-shield" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4.001z"/>
+                </svg>
+                <span>Панель Менеджера</span>
+            </h2>
+            <p class="text-gray-400 text-sm mt-1">Управление потоками, кампаниями и назначениями</p>
+        </div>
+        <div class="flex gap-2">
+            <a href="/stats" class="btn-cyber btn-cyber-secondary btn-sm inline-flex items-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/>
+                    <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/>
+                </svg>
+                Статистика
+            </a>
+        </div>
+    </div>
+
+    <!-- Flow Management Section -->
+    <section aria-labelledby="flows-heading" class="mb-8">
+        <h3 id="flows-heading" class="sr-only">Управление потоками</h3>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Создание нового потока -->
+            <div>
+                <div class="security-card">
+                    <div class="security-card-header border-security-cyber/30">
+                        <h4 class="font-bold text-lg flex items-center gap-2 text-security-cyber">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                            Создать новый поток
+                        </h4>
+                    </div>
+                    <div class="security-card-body">
+                        <form action="/manager/flows/create" method="POST" novalidate>
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <div class="mb-4">
+                                <label for="flow-name" class="block text-sm font-medium text-gray-300 mb-2">
+                                    Название потока
+                                    <span class="text-security-danger" aria-hidden="true">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="flow-name"
+                                    name="name" 
+                                    class="w-full border border-cyber-slate/50 rounded bg-cyber-dark text-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-security-cyber/50 input-cyber" 
+                                    placeholder="Напр. Бухгалтерия" 
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="flow-name-help"
+                                >
+                                <p id="flow-name-help" class="text-xs text-gray-500 mt-1">Введите уникальное название для потока</p>
+                            </div>
+                            <div class="mb-4">
+                                <label for="flow-course" class="block text-sm font-medium text-gray-300 mb-2">
+                                    Назначить курс
+                                    <span class="text-gray-500 text-xs">(опционально)</span>
+                                </label>
+                                <select 
+                                    id="flow-course"
+                                    name="course_id" 
+                                    class="w-full border border-cyber-slate/50 rounded bg-cyber-dark text-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-security-cyber/50 input-cyber"
+                                    aria-describedby="flow-course-help"
+                                >
+                                    <option value="">-- Не назначать курс --</option>
+                                    <% courses.forEach(course => { %>
+                                        <option value="<%= course.id %>"><%= course.title %></option>
+                                    <% }) %>
+                                </select>
+                                <p id="flow-course-help" class="text-xs text-gray-500 mt-1">Можно назначить курс позже</p>
+                            </div>
+                            <button type="submit" class="btn-cyber btn-cyber-primary w-full inline-flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+                                </svg>
+                                Создать поток
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Массовое назначение -->
+                <div class="security-card mt-6">
+                    <div class="security-card-header border-security-safe/30">
+                        <h4 class="font-bold text-lg flex items-center gap-2 text-security-safe">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 011 1v1h-1a1 1 0 100 2h1v1a1 1 0 11-2 0v-1h-1a1 1 0 100-2h1V8a1 1 0 011-1z"/>
+                            </svg>
+                            Массовое назначение
+                        </h4>
+                    </div>
+                    <div class="security-card-body">
+                        <p class="text-gray-400 text-sm mb-4">Назначить несколько курсов нескольким студентам одновременно</p>
+                        <a href="/manager/assign-courses" class="btn-cyber btn-cyber-success w-full inline-flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Назначить курсы
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Существующие потоки -->
+            <div>
+                <div class="security-card">
+                    <div class="security-card-header border-security-warning/30">
+                        <h4 class="font-bold text-lg flex items-center gap-2 text-security-warning">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                            Существующие потоки
+                        </h4>
+                    </div>
+                    <div class="security-card-body">
+                        <% if (flows.length === 0) { %>
+                            <div class="text-center py-8">
+                                <svg class="w-12 h-12 mx-auto text-gray-600 mb-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                <p class="text-gray-500 text-sm">Потоков пока нет</p>
+                                <p class="text-gray-600 text-xs mt-1">Создайте первый поток, чтобы начать работу</p>
+                            </div>
+                        <% } else { %>
+                            <ul class="space-y-2" role="list">
+                                <% flows.forEach(flow => { %>
+                                    <li class="flex justify-between items-center p-3 rounded bg-cyber-gray/50 border border-cyber-slate/50 hover:border-cyber-slate/70 transition-colors">
+                                        <span class="text-white font-medium"><%= flow.name %></span>
+                                        <div class="flex gap-2" role="group" aria-label="Действия для потока <%= flow.name %>">
+                                            <a 
+                                                href="/manager/flows/edit/<%= flow.id %>" 
+                                                class="btn-cyber btn-cyber-info btn-sm inline-flex items-center justify-center"
+                                                aria-label="Редактировать поток <%= flow.name %>"
+                                                title="Редактировать"
+                                            >
+                                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                                    <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                                </svg>
+                                            </a>
+                                            <form action="/manager/flows/delete/<%= flow.id %>" method="POST" class="inline">
+                                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                <button 
+                                                    type="submit" 
+                                                    class="btn-cyber btn-cyber-danger btn-sm inline-flex items-center justify-center"
+                                                    aria-label="Удалить поток <%= flow.name %>"
+                                                    title="Удалить"
+                                                    onclick="return confirm('Вы уверены, что хотите удалить этот поток?\\n\\nВсе назначения будут удалены.\\n\\nЭто действие нельзя отменить.');"
+                                                >
+                                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                                    </svg>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </li>
+                                <% }) %>
+                            </ul>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campaigns Section -->
+    <section aria-labelledby="campaigns-heading" class="mb-8">
+        <h3 id="campaigns-heading" class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <svg class="w-6 h-6 text-security-danger" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.488 9.647 8 11.318 4.512-1.671 8-6.093 8-11.318 0-.682-.057-1.35-.166-2.002A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 01-1 1H9a1 1 0 01-1-1V5a1 1 0 011-1h1a1 1 0 011 1v2z" clip-rule="evenodd"/>
+            </svg>
+            Фишинговые кампании
+        </h3>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Создание кампании -->
+            <div>
+                <div class="security-card">
+                    <div class="security-card-header border-security-danger/30">
+                        <h4 class="font-bold text-lg flex items-center gap-2 text-security-danger">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.488 9.647 8 11.318 4.512-1.671 8-6.093 8-11.318 0-.682-.057-1.35-.166-2.002A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 01-1 1H9a1 1 0 01-1-1V5a1 1 0 011-1h1a1 1 0 011 1v2z" clip-rule="evenodd"/>
+                            </svg>
+                            Создать фишинговую кампанию
+                        </h4>
+                    </div>
+                    <div class="security-card-body">
+                        <form action="/manager/phishing/create" method="POST" novalidate>
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <div class="mb-4">
+                                <label for="campaign-name" class="block text-sm font-medium text-gray-300 mb-2">
+                                    Название кампании
+                                    <span class="text-security-danger" aria-hidden="true">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="campaign-name"
+                                    name="name" 
+                                    class="w-full border border-cyber-slate/50 rounded bg-cyber-dark text-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-security-cyber/50 input-cyber" 
+                                    required
+                                    aria-required="true"
+                                    placeholder="Напр. Тест на бдительность 2026"
+                                >
+                            </div>
+                            <div class="mb-4">
+                                <label for="campaign-flow" class="block text-sm font-medium text-gray-300 mb-2">
+                                    Целевой поток
+                                    <span class="text-security-danger" aria-hidden="true">*</span>
+                                </label>
+                                <select 
+                                    id="campaign-flow"
+                                    name="flow_id" 
+                                    class="w-full border border-cyber-slate/50 rounded bg-cyber-dark text-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-security-cyber/50 input-cyber" 
+                                    required
+                                    aria-required="true"
+                                >
+                                    <option value="">-- Выберите поток --</option>
+                                    <% flows.forEach(flow => { %>
+                                        <option value="<%= flow.id %>"><%= flow.name %></option>
+                                    <% }) %>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="email-template" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <svg class="w-4 h-4 inline mr-1 text-security-info" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                    </svg>
+                                    Шаблон письма
+                                    <span class="text-security-danger" aria-hidden="true">*</span>
+                                </label>
+                                <select 
+                                    id="email-template"
+                                    name="email_template_id" 
+                                    class="w-full border border-cyber-slate/50 rounded bg-cyber-dark text-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-security-cyber/50 input-cyber" 
+                                    required
+                                    aria-required="true"
+                                >
+                                    <option value="">-- Выберите шаблон --</option>
+                                    <% emailTemplates.forEach(template => { %>
+                                        <option value="<%= template.id %>">
+                                            <%= template.name %> ("<%= template.subject %>") 
+                                            <% if(template.sender_domain || template.sender_email) { %>
+                                                - <%= template.sender_domain || template.sender_email %>
+                                            <% } %>
+                                        </option>
+                                    <% }) %>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="page-template" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <svg class="w-4 h-4 inline mr-1 text-security-warning" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    Шаблон страницы
+                                    <span class="text-security-danger" aria-hidden="true">*</span>
+                                </label>
+                                <select 
+                                    id="page-template"
+                                    name="page_template_id" 
+                                    class="w-full border border-cyber-slate/50 rounded bg-cyber-dark text-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-security-cyber/50 input-cyber" 
+                                    required
+                                    aria-required="true"
+                                >
+                                    <option value="">-- Выберите шаблон --</option>
+                                    <% pageTemplates.forEach(template => { %>
+                                        <option value="<%= template.id %>"><%= template.name %></option>
+                                    <% }) %>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-cyber btn-cyber-danger w-full inline-flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+                                </svg>
+                                Создать черновик
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Активные кампании -->
+            <div>
+                <div class="security-card">
+                    <div class="security-card-header border-security-cyber/30">
+                        <h4 class="font-bold text-lg flex items-center gap-2 text-security-cyber">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/>
+                                <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/>
+                            </svg>
+                            Активные кампании
+                        </h4>
+                    </div>
+                    <div class="security-card-body">
+                        <% if (campaigns.length === 0) { %>
+                            <div class="text-center py-8">
+                                <svg class="w-12 h-12 mx-auto text-gray-600 mb-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/>
+                                    <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/>
+                                </svg>
+                                <p class="text-gray-500 text-sm">Кампаний пока нет</p>
+                                <p class="text-gray-600 text-xs mt-1">Создайте первую кампанию для тестирования</p>
+                            </div>
+                        <% } else { %>
+                            <div class="overflow-x-auto">
+                                <table class="table-cyber" role="table" aria-label="Таблица активных кампаний">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Название</th>
+                                            <th scope="col">Шаблоны</th>
+                                            <th scope="col">Статус</th>
+                                            <th scope="col">Запуск</th>
+                                            <th scope="col" class="sr-only">Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% campaigns.forEach(c => { %>
+                                        <tr>
+                                            <td class="font-medium text-white"><%= c.name %></td>
+                                            <td class="text-sm text-gray-400">
+                                                <div class="flex items-center gap-1">
+                                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                                    </svg>
+                                                    <%= c.email_template_name %>
+                                                </div>
+                                                <div class="flex items-center gap-1 mt-1">
+                                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                                        <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                                                    </svg>
+                                                    <%= c.page_template_name %>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <% 
+                                                    const statusClass = c.status === 'sent' ? 'safe' : (c.status === 'scheduled' ? 'warning' : 'info');
+                                                    const statusLabel = c.status === 'sent' ? 'Отправлена' : (c.status === 'scheduled' ? 'Запланирована' : 'Черновик');
+                                                %>
+                                                <span class="security-badge <%= statusClass %>" role="status" aria-label="Статус: <%= statusLabel %>">
+                                                    <%= statusLabel %>
+                                                </span>
+                                            </td>
+                                            <td class="text-sm text-gray-400">
+                                                <% if (c.scheduled_at) { %>
+                                                    <time datetime="<%= new Date(c.scheduled_at).toISOString() %>">
+                                                        <%= new Date(c.scheduled_at).toLocaleString('ru-RU') %>
+                                                    </time>
+                                                <% } else { %>
+                                                    <span class="text-gray-600">—</span>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <div class="flex gap-1" role="group" aria-label="Действия для кампании <%= c.name %>">
+                                                    <% if(c.status === 'draft') { %>
+                                                        <form action="/manager/phishing/launch/<%= c.id %>" method="POST" class="inline">
+                                                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                            <button 
+                                                                type="submit" 
+                                                                class="btn-cyber btn-cyber-warning btn-xs inline-flex items-center justify-center"
+                                                                aria-label="Запустить кампанию <%= c.name %>"
+                                                                title="Запустить"
+                                                                onclick="return confirm('Вы уверены, что хотите запустить эту кампанию?\\n\\nПисьма будут отправлены всем участникам.');"
+                                                            >
+                                                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                                                    <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/>
+                                                                </svg>
+                                                            </button>
+                                                        </form>
+                                                    <% } %>
+                                                    <a 
+                                                        href="/manager/campaigns/<%= c.id %>/report" 
+                                                        class="btn-cyber btn-cyber-info btn-xs inline-flex items-center justify-center"
+                                                        aria-label="Отчёт по кампании <%= c.name %>"
+                                                        title="Отчёт"
+                                                    >
+                                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                                            <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/>
+                                                            <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/>
+                                                        </svg>
+                                                    </a>
+                                                    <form action="/manager/campaigns/delete/<%= c.id %>" method="POST" class="inline">
+                                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                        <button 
+                                                            type="submit" 
+                                                            class="btn-cyber btn-cyber-danger btn-xs inline-flex items-center justify-center"
+                                                            aria-label="Удалить кампанию <%= c.name %>"
+                                                            title="Удалить"
+                                                            onclick="return confirm('Вы уверены, что хотите удалить эту кампанию?\\n\\nВсе логи будут удалены.\\n\\nЭто действие нельзя отменить.');"
+                                                        >
+                                                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                                            </svg>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<%- include('../partials/footer') %>

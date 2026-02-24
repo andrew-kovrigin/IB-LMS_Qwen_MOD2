@@ -1,0 +1,45 @@
+{
+  "name": "lms-phishing-system",
+  "version": "1.0.0",
+  "description": "LMS with Phishing Simulation",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "lint": "eslint src/**/*.js",
+    "lint:fix": "eslint src/**/*.js --fix",
+    "check": "npm run lint",
+    "build:css": "tailwindcss -i ./public/css/tailwind.css -o ./public/css/tailwind.min.css --minify",
+    "watch:css": "tailwindcss -i ./public/css/tailwind.css -o ./public/css/tailwind.min.css --watch"
+  },
+  "dependencies": {
+    "@dr.pogodin/csurf": "^1.12.0",
+    "axios": "^1.13.5",
+    "bcrypt": "^6.0.0",
+    "body-parser": "^1.20.2",
+    "cookie-parser": "^1.4.7",
+    "csv-parser": "^3.0.0",
+    "dotenv": "^17.2.3",
+    "ejs": "^4.0.1",
+    "exceljs": "^4.4.0",
+    "express": "^4.18.2",
+    "express-rate-limit": "^8.2.1",
+    "express-session": "^1.17.3",
+    "multer": "^1.4.5-lts.1",
+    "node-cron": "^3.0.2",
+    "nodemailer": "^7.0.12",
+    "sqlite3": "^5.1.7",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^10.0.1",
+    "nodemon": "^3.1.11",
+    "tailwindcss": "^3.4.1"
+  },
+  "overrides": {
+    "tar": "^7.1.0",
+    "minimatch": "^10.2.2",
+    "glob": "^11.0.0",
+    "rimraf": "^6.1.3"
+  }
+}

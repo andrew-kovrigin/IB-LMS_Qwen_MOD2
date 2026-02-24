@@ -1,0 +1,203 @@
+<%- include('../partials/header') %>
+
+<!-- Page Header -->
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <svg class="w-8 h-8 text-security-cyber" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/>
+                <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/>
+            </svg>
+            Отчет по курсу
+        </h2>
+        <p class="text-gray-400 text-sm mt-1"><%- course.title %></p>
+    </div>
+    <a href="/admin" class="btn-outline flex items-center gap-2">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+        </svg>
+        Назад к панели
+    </a>
+</div>
+
+<!-- Metrics Cards -->
+<div class="grid grid-cols-5 gap-4 mb-6">
+    <div>
+        <div class="security-card info">
+            <div class="security-card-body">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-gray-400 text-sm">Всего назначено</span>
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                    </svg>
+                </div>
+                <div class="metric-value text-security-info"><%- stats.total %></div>
+                <div class="text-xs text-gray-500 mt-1">Студентов назначено на курс</div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card safe">
+            <div class="security-card-body">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-gray-400 text-sm">Завершили курс</span>
+                    <svg class="w-5 h-5 text-security-safe" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <div class="metric-value text-security-safe">
+                    <%- stats.completed %>
+                    <span class="text-sm text-gray-500 ml-1">(<%- stats.completed_percent %>%)</span>
+                </div>
+                <div class="text-xs text-gray-500 mt-1">Успешно завершили обучение</div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card warning">
+            <div class="security-card-body">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-gray-400 text-sm">Средний прогресс</span>
+                    <svg class="w-5 h-5 text-security-warning" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <div class="metric-value text-security-warning"><%- stats.avg_progress %>%</div>
+                <div class="text-xs text-gray-500 mt-1">Средний прогресс студентов</div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card">
+            <div class="security-card-body">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-gray-400 text-sm">Гостевые пользователи</span>
+                    <svg class="w-5 h-5 text-security-cyber" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 011 1v1h-1a1 1 0 100 2h1v1a1 1 0 11-2 0v-1h-1a1 1 0 100-2h1V8a1 1 0 011-1z"/>
+                    </svg>
+                </div>
+                <div class="metric-value"><%- stats.guest_completed %> / <%- stats.guest_count %></div>
+                <div class="text-xs text-gray-500 mt-1">Гостевых пользователей завершили</div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card info">
+            <div class="security-card-body">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-gray-400 text-sm">Макс. попыток</span>
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <div class="metric-value"><%- course.max_attempts %></div>
+                <div class="text-xs text-gray-500 mt-1">Максимальное количество попыток</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Table -->
+<div class="security-card mt-4">
+    <div class="security-card-header">
+        <h4 class="font-bold flex items-center gap-2">
+            <svg class="w-5 h-5 text-security-cyber" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+            </svg>
+            Детализация по студентам
+        </h4>
+    </div>
+    <div class="security-card-body p-0">
+        <% if (assignments.length === 0) { %>
+            <div class="text-center py-12">
+                <svg class="w-16 h-16 mx-auto text-gray-600 mb-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                </svg>
+                <h5 class="text-gray-400">Нет назначений на этот курс</h5>
+                <p class="text-gray-500 text-sm mt-2">Студенты еще не назначены на этот курс</p>
+            </div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table class="table-cyber">
+                    <thead>
+                        <tr>
+                            <th>Студент</th>
+                            <th>Email</th>
+                            <th>Поток</th>
+                            <th>Статус</th>
+                            <th>Попыток</th>
+                            <th>Прогресс</th>
+                            <th>Тест</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% assignments.forEach(assignment => { %>
+                        <tr>
+                            <td class="font-medium text-white"><%- assignment.full_name %></td>
+                            <td class="font-mono text-xs text-security-cyber"><%- assignment.email %></td>
+                            <td class="text-gray-400 text-sm"><%- assignment.flow_name || '—' %></td>
+                            <td>
+                                <%
+                                    const status = assignment.course_status || assignment.status;
+                                    let badgeClass = 'info';
+                                    let statusText = 'Не начат';
+                                    if (status === 'completed') { badgeClass = 'safe'; statusText = 'Завершен'; }
+                                    else if (status === 'in_progress') { badgeClass = 'warning'; statusText = 'В процессе'; }
+                                %>
+                                <span class="security-badge <%= badgeClass %>"><%- statusText %></span>
+                            </td>
+                            <td>
+                                <% if (assignment.attempts !== undefined) { %>
+                                    <span class="text-gray-300"><%- assignment.attempts %></span>
+                                <% } else { %>
+                                    <span class="text-gray-500 text-xs">—</span>
+                                <% } %>
+                            </td>
+                            <td>
+                                <% if (assignment.total_pages > 0) { %>
+                                    <div class="flex items-center gap-2">
+                                        <div class="progress-cyber w-32">
+                                            <div class="progress-bar <%= assignment.progress_percent === 100 ? 'safe' : assignment.progress_percent >= 50 ? 'warning' : 'danger' %>"
+                                                 style="width: <%- assignment.progress_percent %>%"
+                                                 role="progressbar"
+                                                 aria-valuenow="<%- assignment.progress_percent %>"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100">
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-mono text-gray-400"><%- assignment.pages_completed %> / <%- assignment.total_pages %></span>
+                                    </div>
+                                <% } else { %>
+                                    <span class="text-gray-500 text-xs">Нет данных</span>
+                                <% } %>
+                            </td>
+                            <td>
+                                <% if (assignment.score !== undefined && assignment.score !== null) { %>
+                                    <span class="security-badge <%= assignment.score >= 70 ? 'safe' : 'danger' %>"><%- assignment.score %>%</span>
+                                <% } else { %>
+                                    <span class="security-badge info">Не пройден</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<div class="mt-6">
+    <a href="/admin" class="btn-outline flex items-center gap-2">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+        </svg>
+        Назад к панели администратора
+    </a>
+</div>
+
+<%- include('../partials/footer') %>

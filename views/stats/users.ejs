@@ -1,0 +1,315 @@
+<%- include('../partials/header') %>
+
+<!-- Page Header -->
+<div class="mb-6" role="banner">
+    <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+        <svg class="w-8 h-8 text-security-info" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+        </svg>
+        Статистика пользователей
+    </h2>
+    <p class="text-gray-400 text-sm mt-1">Аналитика активности и успеваемости пользователей</p>
+</div>
+
+<!-- Date Filter Partial -->
+<% const includeObj_1 = { action: '/stats/users', 
+    startDate: startDate, 
+    endDate: endDate,
+    resetUrl: '/stats/users' }; %>
+<%- include('../partials/_date-filter', includeObj_1) %>
+
+<!-- Metrics Row -->
+<div class="grid grid-cols-12 gap-4 mb-6" role="region" aria-label="Основные метрики пользователей">
+    <div class="col-span-3">
+        <%- include('../partials/_metric-card', { 
+            title: 'Всего пользователей',
+            value: stats.userStats.total,
+            icon: 'users',
+            iconColor: 'info',
+            details: [
+                { label: 'Админы', value: stats.userStats.admins, color: 'info' },
+                { label: 'Менеджеры', value: stats.userStats.managers, color: 'warning' },
+                { label: 'Студенты', value: stats.userStats.students, color: 'safe' }
+            ]
+        }) %>
+    </div>
+
+    <div class="col-span-3">
+        <%- include('../partials/_metric-card', { 
+            title: 'Активные пользователи',
+            value: stats.activeUsers,
+            icon: 'cyber',
+            iconColor: 'safe',
+            details: [
+                { label: 'За последние', value: '7 дней', color: 'info' }
+            ]
+        }) %>
+    </div>
+
+    <div class="col-span-6">
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-cyber" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M3 3a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0zm4 0a1 1 0 000 2v10a1 1 0 002 0V5a1 1 0 00-2 0z"/>
+                    </svg>
+                    Распределение по ролям
+                </h4>
+            </div>
+            <div class="security-card-body">
+                <div class="grid grid-cols-3 gap-4" role="list" aria-label="Распределение пользователей по ролям">
+                    <% stats.roleDistribution.forEach(function(role) { %>
+                        <div class="text-center p-4 bg-cyber-slate/20 rounded border border-cyber-slate/30" role="listitem">
+                            <h5 class="text-gray-400 text-sm mb-2"><%- role.role %></h5>
+                            <p class="text-2xl font-bold text-security-info"><%= role.count %></p>
+                            <p class="text-xs text-gray-500 mt-1">(<%= role.percentage %>%)</p>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Registration Trend & Top Users -->
+<div class="grid grid-cols-2 gap-4">
+    <div class="col-span-1">
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-safe" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                    </svg>
+                    Регистрация пользователей (30 дней)
+                </h4>
+            </div>
+            <div class="security-card-body">
+                <canvas id="registrationChart" role="img" aria-label="График регистрации пользователей за последние 30 дней"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-span-1">
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-shield" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    Топ пользователей по завершению
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.userCompletionStats && stats.userCompletionStats.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Топ пользователей по завершению курсов">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Имя</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col" class="text-center">Завершено</th>
+                                    <th scope="col" class="text-center">Процент</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.userCompletionStats.slice(0, 10).forEach(function(user) { %>
+                                <tr>
+                                    <td>
+                                        <a href="/stats/users/<%= user.id %>" class="text-security-info hover:underline" aria-label="Перейти к статистике пользователя <%- user.full_name %>">
+                                            <%- user.full_name %>
+                                        </a>
+                                    </td>
+                                    <td class="text-gray-400"><%- user.email %></td>
+                                    <td class="text-center">
+                                        <span class="security-badge safe"><%= user.completed_assignments %></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="text-security-cyber font-mono"><%= user.completion_rate %>%</span>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_2 = { icon: 'users',
+                        title: 'Нет данных',
+                        message: 'Информация о завершении курсов пользователями отсутствует',
+                        colSpan: 4 }; %>
+<%- include('../partials/_empty-state', includeObj_2) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Course Progress -->
+<div class="grid gap-4 mt-4">
+    <div>
+        <div class="security-card">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                        <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+                    </svg>
+                    Прогресс пользователей по курсам
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.userActivity && stats.userActivity.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Прогресс пользователей по курсам">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Имя</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Роль</th>
+                                    <th scope="col">Поток</th>
+                                    <th scope="col" class="text-center">Страниц</th>
+                                    <th scope="col" class="text-center">Назначений</th>
+                                    <th scope="col" class="text-center">Завершено</th>
+                                    <th scope="col" class="text-center">Ср. оценка</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.userActivity.forEach(function(user) { 
+                                    var roleBadgeClass = user.role === 'admin' ? 'info' : user.role === 'manager' ? 'warning' : 'safe';
+                                %>
+                                <tr>
+                                    <td>
+                                        <a href="/stats/users/<%= user.id %>" class="text-security-info hover:underline" aria-label="Перейти к статистике пользователя <%- user.full_name %>">
+                                            <%- user.full_name %>
+                                        </a>
+                                    </td>
+                                    <td class="text-gray-400"><%- user.email %></td>
+                                    <td>
+                                        <span class="security-badge <%= roleBadgeClass %>" role="status" aria-label="Роль: <%- user.role %>">
+                                            <%- user.role %>
+                                        </span>
+                                    </td>
+                                    <td><span class="text-gray-400"><%- user.flow_name || 'Нет' %></span></td>
+                                    <td class="text-center"><span class="text-gray-400"><%= user.pages_completed %></span></td>
+                                    <td class="text-center"><span class="security-badge info"><%= user.assignments_count %></span></td>
+                                    <td class="text-center"><span class="security-badge safe"><%= user.completed_assignments %></span></td>
+                                    <td class="text-center">
+                                        <% if (user.average_score) { %>
+                                            <span class="text-security-cyber font-mono"><%= user.average_score.toFixed(2) %></span>
+                                        <% } else { %>
+                                            <span class="text-gray-500">Нет данных</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_3 = { icon: 'users',
+                        title: 'Нет активности',
+                        message: 'Информация об активности пользователей отсутствует',
+                        colSpan: 8 }; %>
+<%- include('../partials/_empty-state', includeObj_3) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Test Performance -->
+<div class="grid gap-4 mt-4">
+    <div>
+        <div class="security-card">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-cyber" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/>
+                    </svg>
+                    Результаты тестов пользователей
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.userTestPerformance && stats.userTestPerformance.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Результаты тестов пользователей">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Имя</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col" class="text-center">Пройдено тестов</th>
+                                    <th scope="col" class="text-center">Средний балл</th>
+                                    <th scope="col" class="text-center">Лучший</th>
+                                    <th scope="col" class="text-center">Последний</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.userTestPerformance.forEach(function(user) { %>
+                                <tr>
+                                    <td>
+                                        <a href="/stats/users/<%= user.id %>" class="text-security-info hover:underline" aria-label="Перейти к статистике пользователя <%- user.full_name %>">
+                                            <%- user.full_name %>
+                                        </a>
+                                    </td>
+                                    <td class="text-gray-400"><%- user.email %></td>
+                                    <td class="text-center">
+                                        <span class="security-badge info"><%= user.tests_taken %></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <% if (user.average_score) { %>
+                                            <span class="text-security-cyber font-mono"><%= user.average_score.toFixed(2) %></span>
+                                        <% } else { %>
+                                            <span class="text-gray-500">Нет данных</span>
+                                        <% } %>
+                                    </td>
+                                    <td class="text-center">
+                                        <% if (user.best_score) { %>
+                                            <span class="text-security-safe font-mono"><%= user.best_score.toFixed(2) %></span>
+                                        <% } else { %>
+                                            <span class="text-gray-500">Нет данных</span>
+                                        <% } %>
+                                    </td>
+                                    <td class="text-center">
+                                        <% if (user.last_score) { %>
+                                            <span class="text-security-info font-mono"><%= user.last_score.toFixed(2) %></span>
+                                        <% } else { %>
+                                            <span class="text-gray-500">Нет данных</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_4 = { icon: 'document',
+                        title: 'Нет результатов тестов',
+                        message: 'Информация о результатах тестирования отсутствует',
+                        colSpan: 6 }; %>
+<%- include('../partials/_empty-state', includeObj_4) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Prepare chart data -->
+<script>
+    window.chartRegistrationData = {
+        labels: [
+            <% stats.registrationTrend.forEach(function(day, index) { %>
+                '<%= day.date %>'<%= index < stats.registrationTrend.length - 1 ? ',' : '' %>
+            <% }) %>
+        ],
+        values: [
+            <% stats.registrationTrend.forEach(function(day, index) { %>
+                <%= day.new_users %><%= index < stats.registrationTrend.length - 1 ? ',' : '' %>
+            <% }) %>
+        ]
+    };
+</script>
+
+<!-- Chart.js and stats charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/js/stats-charts.js" defer></script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,87 @@
+<%- include('../partials/header') %>
+
+<!-- Page Header -->
+<div class="mb-6" role="banner">
+    <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+        <svg class="w-8 h-8 text-security-cyber" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+        </svg>
+        Статистика потоков
+    </h2>
+    <p class="text-gray-400 text-sm mt-1">Аналитика по учебным потокам и назначениям</p>
+</div>
+
+<!-- Date Filter Partial -->
+<% const includeObj_1 = { action: '/stats/flows', 
+    startDate: startDate, 
+    endDate: endDate,
+    resetUrl: '/stats/flows' }; %>
+<%- include('../partials/_date-filter', includeObj_1) %>
+
+<!-- Flow Stats Table -->
+<div class="grid gap-4">
+    <div>
+        <div class="security-card">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M5 4a1 1 0 00-2 0v7.268a2 2 0 000 3.464V16a1 1 0 102 0v-1.268a2 2 0 000-3.464V4zM11 4a1 1 0 10-2 0v1.268a2 2 0 000 3.464V16a1 1 0 102 0V8.732a2 2 0 000-3.464V4zM16 3a1 1 0 011 1v7.268a2 2 0 010 3.464V16a1 1 0 11-2 0v-1.268a2 2 0 010-3.464V4a1 1 0 011-1z"/>
+                    </svg>
+                    Расширенная статистика по потокам
+                </h4>
+            </div>
+            <div class="security-card-body p-0">
+                <% if (stats.flowStats && stats.flowStats.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table-cyber" role="table" aria-label="Статистика по потокам">
+                            <thead>
+                                <tr>
+                                    <th scope="col" rowspan="2" class="align-middle">Название потока</th>
+                                    <th scope="col" colspan="2" class="text-center">Сотрудники</th>
+                                    <th scope="col" colspan="2" class="text-center">Курсы</th>
+                                </tr>
+                                <tr>
+                                    <th scope="col" class="text-center">Назначено</th>
+                                    <th scope="col" class="text-center">Завершили</th>
+                                    <th scope="col" class="text-center">В потоке</th>
+                                    <th scope="col" class="text-center">Пройдено</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.flowStats.forEach(function(flow) { %>
+                                <tr>
+                                    <td class="font-medium">
+                                        <a href="/stats/flows/<%= flow.id %>" class="text-security-info hover:underline" aria-label="Перейти к деталям потока <%- flow.name %>">
+                                            <%- flow.name %>
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="security-badge info"><%= flow.assigned_employees %></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="security-badge safe"><%= flow.employees_completed_a_course %></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="security-badge cyber"><%= flow.courses_in_flow %></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="security-badge safe"><%= flow.courses_completed_in_flow %></span>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <% const includeObj_2 = { icon: 'chart',
+                        title: 'Нет данных о потоках',
+                        message: 'Информация о потоках и назначениях отсутствует',
+                        colSpan: 5 }; %>
+<%- include('../partials/_empty-state', includeObj_2) %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему | АО "КНП" КиберГигиена</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <link href="/css/tailwind.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .login-bg {
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                linear-gradient(rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.95)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2306b6d4' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            background-size: cover;
+            position: relative;
+        }
+
+        .cursor-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(
+                600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(6, 182, 212, 0.15),
+                transparent 40%
+            );
+            transition: background 0.1s ease-out;
+        }
+        .cursor-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(99, 102, 241, 0.2),
+                transparent 40%
+            );
+            transition: background 0.1s ease-out;
+        }
+
+        .login-content {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="login-bg">
+    <!-- Анимированный градиент -->
+    <div class="cursor-gradient"></div>
+
+    <%- include('../partials/header') %>
+
+    <!-- Login Section -->
+    <div class="login-content flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-auto">
+        <div class="flex justify-center">
+            <div class="w-full md:w-4/12">
+                <div class="security-card safe border-t-4">
+                    <div class="security-card-body p-6">
+                        <!-- Logo & Title -->
+                        <div class="text-center mb-6">
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-security-shield/20 to-security-cyber/20 border border-security-cyber/30 mb-4 shadow-cyber">
+                                <svg class="w-10 h-12" viewBox="0 0 64 73" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_2002_18)">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M38.7799 17.2406C36.3573 11.4632 35.9 11.8984 38.7799 6.29733C41.6177 11.9195 41.2518 11.4561 38.7799 17.2406ZM31.6833 17.4641C29.2583 11.6843 28.7987 12.1218 31.6833 6.52316C34.5163 12.1407 34.1552 11.6796 31.6833 17.4641ZM24.1411 17.4641C21.7161 11.6843 21.2564 12.1218 24.1411 6.52316C26.9694 12.1407 26.6082 11.6796 24.1411 17.4641ZM29.2419 23.3874H22.1523L29.2419 30.9503V23.3874ZM29.2419 20.087H14.4787L29.2443 36.1844V33.5262L18.1091 21.6466H29.2419V20.087ZM30.8859 18.3698L29.2419 18.3745H10.5083L29.2466 38.3674V42.9216H30.8859V18.3698ZM34.4249 23.3874H41.5168L34.4249 30.9503V23.3874ZM34.4249 20.087H49.1904L34.4249 36.1844V33.5262L45.56 21.6466H34.4249V20.087ZM32.7879 18.3698L34.4249 18.3745H53.1679L34.4249 38.3674V42.9216H32.7879V18.3698ZM42.7105 15.3046H60.0511L37.2274 39.6612V45.9821L33.6814 45.9868H29.9854L26.4464 45.9821V39.6612L3.62036 15.3046H20.1331L19.9994 14.9447L19.8657 14.5707L19.7414 14.1872L19.6289 13.7944L19.528 13.3851L19.4436 12.964L19.385 12.5241L19.3545 12.0748L19.3474 11.6161L19.3709 11.155L19.4225 10.6986L19.4999 10.2564L19.6007 9.82591L19.7203 9.40248L19.854 8.99081L20.0041 8.5862L20.1683 8.18159L20.3418 7.77698L20.5341 7.36061L20.7381 6.93012L20.9539 6.48788L21.1861 6.02446L21.437 5.53281L24.1692 0.221124L26.8498 5.55398L27.0914 6.03857L27.3188 6.49964L27.5346 6.94659L27.7339 7.37002L27.8981 7.7417L28.0787 7.35591L28.2827 6.92542L28.4985 6.48317L28.7283 6.01975L28.9793 5.5281L31.7114 0.221124L34.392 5.55398L34.6359 6.03857L34.8658 6.49964L35.0815 6.94659L35.173 7.14654L35.18 7.13243L35.3817 6.70194L35.6045 6.2597L35.832 5.79392L36.0853 5.30698L38.8104 0L41.491 5.33286L41.7373 5.82215L41.9601 6.28322L42.1758 6.72782L42.3799 7.1489L42.5651 7.56292L42.7387 7.96753L42.9052 8.36978L43.0529 8.77204L43.1866 9.1743L43.3109 9.59302L43.4118 10.0188L43.4915 10.4587L43.5454 10.9057L43.5736 11.3644V11.8278L43.5431 12.2771L43.4845 12.7193L43.4071 13.1451L43.3109 13.5591L43.1983 13.9543L43.0764 14.3401L42.9427 14.7165L42.7973 15.0953L42.7152 15.307L42.7105 15.3046Z" fill="#007A45"/>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M63.4564 54.0931L63.3954 73.0015H57.3611L57.408 59.3201H51.7115L51.6646 73.0015H45.635L45.696 54.0931H63.4564Z" fill="#007A45"/>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M29.2586 72.9569H23.229L23.29 54.0413H29.3242L29.3008 60.6868H34.9997L35.0184 54.0413H41.0527L40.9917 72.9569H34.9575L34.9856 65.8879H29.282L29.2586 72.9569Z" fill="#007A45"/>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0.238525 73.0015L0.299501 54.0931H6.33376L6.315 60.2093L11.6199 54.0931H18.7048L11.96 61.2067L19.3544 73.0015H12.1241L7.36566 65.8268L6.29155 67.01L6.26809 73.0015H0.238525Z" fill="#007A45"/>
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_2002_18">
+                                            <rect width="63.2178" height="73.0015" fill="white" transform="translate(0.238525)"/>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Вход в систему</h3>
+                            <p class="text-gray-400 text-sm">Портал кибергигиены АО "КНП"</p>
+                        </div>
+
+                        <!-- Error Alert -->
+                        <% if (error) { %>
+                            <div class="phishing-alert warning mb-4">
+                                <div class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-security-warning flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <div>
+                                        <h4 class="font-medium text-security-warning text-sm">Ошибка авторизации</h4>
+                                        <p class="text-gray-300 text-sm mt-1"><%= error %></p>
+                                    </div>
+                                </div>
+                            </div>
+                        <% } %>
+
+                        <!-- Login Form -->
+                        <form action="/login" method="POST" class="space-y-4">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            
+                            <!-- Email Field -->
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">
+                                    📧 Email адрес
+                                </label>
+                                <input 
+                                    type="email" 
+                                    class="input-cyber" 
+                                    id="email" 
+                                    name="email" 
+                                    required 
+                                    placeholder="user@knp24.ru"
+                                    autocomplete="email"
+                                >
+                            </div>
+                            
+                            <!-- Password Field -->
+                            <div>
+                                <label for="password" class="block text-sm font-medium text-gray-300 mb-2">
+                                    🔒 Пароль
+                                </label>
+                                <input 
+                                    type="password" 
+                                    class="input-cyber" 
+                                    id="password" 
+                                    name="password" 
+                                    required 
+                                    placeholder="••••••••"
+                                    autocomplete="current-password"
+                                >
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn-primary w-full py-2.5 flex items-center justify-center gap-2 border border-transparent">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 3a1 1 0 011 1v12a1 1 0 11-2 0V4a1 1 0 011-1zm7.707 3.293a1 1 0 010 1.414L9.414 9H17a1 1 0 110 2H9.414l1.293 1.293a1 1 0 01-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Войти в систему
+                            </button>
+                        </form>
+                        
+                        <!-- Additional Info -->
+                        <div class="mt-6 pt-6 border-t border-cyber-slate/50">
+                            <div class="text-center">
+                                <p class="text-gray-400 text-sm mb-2">Нет учетной записи?</p>
+                                <a href="/auth/link" class="text-security-cyber hover:text-security-cyber/80 text-sm font-medium transition-colors">
+                                    🔗 Получить ссылку для авторизации
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Info -->
+                <div class="mt-6 text-center">
+                    <div class="inline-flex items-center gap-2 text-gray-500 text-xs">
+                        <svg class="w-4 h-4 text-security-safe" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.488 9.647-8 11.317-4.512-1.67-8-6.093-8-11.317 0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Безопасное соединение защищено</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Анимация градиента за мышкой
+        document.addEventListener('DOMContentLoaded', function() {
+            const gradient = document.querySelector('.cursor-gradient');
+            let mouseX = 50;
+            let mouseY = 50;
+            let currentX = 50;
+            let currentY = 50;
+
+            // Отслеживание движения мыши
+            document.addEventListener('mousemove', function(e) {
+                mouseX = (e.clientX / window.innerWidth) * 100;
+                mouseY = (e.clientY / window.innerHeight) * 100;
+            });
+
+            // Плавная анимация
+            function animate() {
+                // Плавное приближение к позиции мыши
+                currentX += (mouseX - currentX) * 0.05;
+                currentY += (mouseY - currentY) * 0.05;
+
+                gradient.style.setProperty('--mouse-x', currentX + '%');
+                gradient.style.setProperty('--mouse-y', currentY + '%');
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        });
+    </script>
+    <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<%- include('../partials/header') %>
+
+<!-- Page Header -->
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <svg class="w-8 h-8 text-security-shield" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.488 9.647 8 11.318 4.512-1.671 8-6.093 8-11.318 0-.682-.057-1.35-.166-2.002A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 01-1 1H9a1 1 0 01-1-1V5a1 1 0 011-1h1a1 1 0 011 1v2z" clip-rule="evenodd"/>
+            </svg>
+            Панель Администратора
+        </h2>
+        <p class="text-gray-400 text-sm mt-1">Управление системой обучения и фишинговыми симуляциями</p>
+    </div>
+</div>
+
+<!-- Metrics Row -->
+<div class="grid grid-cols-4 gap-4 mb-6">
+    <div>
+        <div class="metric-card">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-gray-400 text-sm">Пользователи</span>
+                <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                </svg>
+            </div>
+            <div class="metric-value"><%= stats.users.total %></div>
+            <div class="metric-label">Всего зарегистрировано</div>
+        </div>
+    </div>
+
+    <div>
+        <div class="metric-card">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-gray-400 text-sm">Курсы</span>
+                <svg class="w-5 h-5 text-security-cyber" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4.001z"/>
+                </svg>
+            </div>
+            <div class="metric-value"><%= stats.courses.total %></div>
+            <div class="metric-label"><%= stats.courses.active %> активно</div>
+        </div>
+    </div>
+
+    <div>
+        <div class="metric-card">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-gray-400 text-sm">Назначения</span>
+                <svg class="w-5 h-5 text-security-safe" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </div>
+            <div class="metric-value"><%= stats.assignments.total %></div>
+            <div class="metric-label"><%= stats.assignments.completed %> завершено</div>
+        </div>
+    </div>
+
+    <div>
+        <div class="metric-card">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-gray-400 text-sm">Прохождение</span>
+                <svg class="w-5 h-5 text-security-warning" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+            </div>
+            <div class="metric-value"><%= stats.assignments.completionRate || 0 %>%</div>
+            <div class="metric-label"><%= stats.assignments.completed || 0 %> / <%= stats.assignments.total || 0 %></div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Row -->
+<div class="grid grid-cols-2 gap-4 mt-4">
+    <!-- Course Management -->
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header flex justify-between items-center">
+                <h4 class="font-bold text-lg flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-shield" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4.001z"/>
+                    </svg>
+                    Управление курсами
+                </h4>
+                <a href="/admin/courses/create" class="btn-primary btn-sm">
+                    <svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+                    </svg>
+                    Создать курс
+                </a>
+            </div>
+            <div class="security-card-body">
+                <div class="divide-y divide-cyber-slate/30">
+                    <% courses.forEach(c => { %>
+                        <div class="flex justify-between items-center py-3 px-2">
+                            <div class="flex items-center gap-3">
+                                <span class="status-indicator <%= c.is_active ? 'safe' : 'warning' %>"></span>
+                                <div>
+                                    <span class="font-medium"><%= c.title %></span>
+                                    <span class="security-badge <%= c.is_active ? 'safe' : 'warning' %> ml-2">
+                                        <%= c.is_active ? 'Активен' : 'Неактивен' %>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <a href="/admin/courses/edit/<%= c.id %>" class="btn-cyber btn-cyber-info btn-sm">
+                                    ✏️
+                                </a>
+                                <a href="/admin/courses/<%= c.id %>/report" class="btn-cyber btn-cyber-info btn-sm">
+                                    📊
+                                </a>
+                                <form action="/admin/courses/delete/<%= c.id %>" method="POST" class="inline">
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                    <button type="submit" class="btn-cyber btn-cyber-danger btn-sm" onclick="return confirm('Вы уверены, что хотите удалить этот курс?');">
+                                        🗑️
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import/Export & Latest Users -->
+    <div>
+        <!-- Import/Export Card -->
+        <div class="security-card mb-4">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-cyber" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        <path fill-rule="evenodd" d="M5 2.985V11a6.002 6.002 0 004.021 5.668A5.99 5.99 0 016 14.97V2.985zM15 11V2.985a6.002 6.002 0 00-4.021 5.668 5.99 5.99 0 013.021 2.315z" clip-rule="evenodd"/>
+                    </svg>
+                    Импорт/Экспорт данных
+                </h4>
+            </div>
+            <div class="security-card-body">
+                <div class="mb-4">
+                    <h5 class="text-sm font-medium text-gray-300 mb-2">Экспорт курсов</h5>
+                    <a href="/admin/export/courses" class="btn-outline w-full flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                        Экспорт всех курсов (JSON)
+                    </a>
+                </div>
+                
+                <hr class="border-cyber-slate/50 my-4">
+                
+                <div>
+                    <h5 class="text-sm font-medium text-gray-300 mb-2">Импорт курсов (JSON)</h5>
+                    <form action="/admin/import/courses" method="POST" enctype="multipart/form-data" class="space-y-3">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="file" name="file" class="input-cyber" accept=".json">
+                        <button type="submit" class="btn-primary w-full">📥 Импорт курсов</button>
+                    </form>
+                </div>
+                
+                <hr class="border-cyber-slate/50 my-4">
+                
+                <div>
+                    <h5 class="text-sm font-medium text-gray-300 mb-2">Импорт пользователей (CSV)</h5>
+                    <p class="text-xs text-gray-500 mb-2 font-mono">Формат: email,full_name,role</p>
+                    <form action="/admin/import/users" method="POST" enctype="multipart/form-data" class="space-y-3">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="file" name="file" class="input-cyber" accept=".csv">
+                        <button type="submit" class="btn-success w-full">👥 Импорт пользователей</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Latest Users Card -->
+        <div class="security-card">
+            <div class="security-card-header flex justify-between items-center">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-info" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                    </svg>
+                    Последние пользователи
+                </h4>
+                <a href="/admin/users" class="btn btn-sm btn-outline text-gray-400 border-cyber-slate hover:text-security-cyber hover:border-security-cyber">
+                    Все пользователи →
+                </a>
+            </div>
+            <div class="security-card-body p-0">
+                <div class="max-h-[300px] overflow-y-auto">
+                    <table class="table-cyber w-full">
+                        <thead>
+                            <tr>
+                                <th class="text-left">Email</th>
+                                <th class="text-left">Имя</th>
+                                <th class="text-left">Роль</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% latestUsers.forEach(u => { %>
+                            <tr>
+                                <td class="font-mono text-xs text-security-cyber"><%= u.email %></td>
+                                <td><%= u.full_name %></td>
+                                <td>
+                                    <span class="security-badge <%= u.role === 'admin' ? 'info' : u.role === 'manager' ? 'warning' : 'safe' %>">
+                                        <%= u.role %>
+                                    </span>
+                                </td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Flows Section -->
+<div class="mt-4">
+    <div>
+        <div class="security-card">
+            <div class="security-card-header flex justify-between items-center">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-warning" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+                    </svg>
+                    Потоки (Группы)
+                </h4>
+                <a href="/manager" class="btn btn-sm btn-outline text-security-cyber border-security-cyber/50 hover:bg-security-cyber/10">
+                    ⚙️ Управление потоками
+                </a>
+            </div>
+            <div class="security-card-body p-0">
+                <div class="table-responsive">
+                    <table class="table-cyber">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Пользователей</th>
+                                <th>Курсов</th>
+                                <th>Дата создания</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (stats.flowDetails && stats.flowDetails.length > 0) { %>
+                                <% stats.flowDetails.forEach(flow => { %>
+                                <tr>
+                                    <td class="font-mono text-xs text-gray-500">#<%= flow.id %></td>
+                                    <td class="font-medium"><%= flow.name %></td>
+                                    <td>
+                                        <span class="security-badge info"><%= flow.user_count || 0 %></span>
+                                    </td>
+                                    <td>
+                                        <span class="security-badge safe"><%= flow.course_count || 0 %></span>
+                                    </td>
+                                    <td class="text-gray-400 text-sm"><%= new Date(flow.created_at).toLocaleDateString() %></td>
+                                </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="5" class="text-center py-8 text-gray-500">
+                                        <svg class="w-12 h-12 mx-auto mb-3 opacity-50" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+                                        </svg>
+                                        Нет созданных потоков
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Phishing Settings -->
+<hr class="my-6 border-cyber-slate/50">
+
+<div class="grid md:grid-cols-2 gap-4">
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-danger" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                    </svg>
+                    Шаблоны писем
+                </h4>
+            </div>
+            <div class="security-card-body">
+                <p class="text-gray-400 text-sm mb-4">
+                    Создание и редактирование шаблонов для фишинговых рассылок
+                </p>
+                <a href="/admin/email-templates" class="btn-outline w-full flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                    </svg>
+                    Управление шаблонами писем
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="security-card h-full">
+            <div class="security-card-header">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5 text-security-warning" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    Шаблоны страниц
+                </h4>
+            </div>
+            <div class="security-card-body">
+                <p class="text-gray-400 text-sm mb-4">
+                    Создание и редактирование целевых страниц для фишинговых атак
+                </p>
+                <a href="/admin/page-templates" class="btn-outline w-full flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/>
+                    </svg>
+                    Управление шаблонами страниц
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
