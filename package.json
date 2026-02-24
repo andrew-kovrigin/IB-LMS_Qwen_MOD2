@@ -10,7 +10,13 @@
     "lint:fix": "eslint src/**/*.js --fix",
     "check": "npm run lint",
     "build:css": "tailwindcss -i ./public/css/tailwind.css -o ./public/css/tailwind.min.css --minify",
-    "watch:css": "tailwindcss -i ./public/css/tailwind.css -o ./public/css/tailwind.min.css --watch"
+    "watch:css": "tailwindcss -i ./public/css/tailwind.css -o ./public/css/tailwind.min.css --watch",
+    "pm2:start": "pm2 start src/app.js --name lms-phishing",
+    "pm2:stop": "pm2 stop lms-phishing",
+    "pm2:restart": "pm2 restart lms-phishing",
+    "pm2:logs": "pm2 logs lms-phishing",
+    "pm2:monit": "pm2 monit",
+    "pm2:delete": "pm2 delete lms-phishing"
   },
   "dependencies": {
     "@dr.pogodin/csurf": "^1.12.0",
@@ -34,6 +40,7 @@
   "devDependencies": {
     "eslint": "^10.0.1",
     "nodemon": "^3.1.11",
+    "pm2": "^6.0.14",
     "tailwindcss": "^3.4.1"
   },
   "overrides": {
